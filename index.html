@@ -11,7 +11,7 @@
 /* Colours, corner radius and type are the PocketIDE app's own (Ui.kt): dark by default, with the app's light palette. */
 :root {
   --bg: #0E1013; --surface: #161A20; --band: #161A20; --card: #1E242C; --ink: #E6E9EE; --muted: #8B94A1;
-  --accent: #7C93FF; --accent-ink: #0E1013; --line: #2A313A;
+  --accent: #7C93FF; --accent-ink: #0E1013; --line: #2A313A; --good: #4CC38A;
   --ph-bg: #0E1013; --ph-surface: #161A20; --ph-ink: #E6E9EE; --ph-muted: #8B94A1; --ph-line: #2A313A;
   --on-phone: #4CC38A; --in-cloud: #7C93FF;
   --display: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -21,10 +21,10 @@
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
   --bg: #F6F7F9; --surface: #FFFFFF; --band: #EEF1F4; --card: #FFFFFF; --ink: #1F2328; --muted: #5F6B7A;
-  --accent: #3451E0; --accent-ink: #FFFFFF; --line: #D8DDE3; color-scheme: light } }
+  --accent: #3451E0; --accent-ink: #FFFFFF; --line: #D8DDE3; --good: #1A7F37; color-scheme: light } }
 :root[data-theme="light"] {
   --bg: #F6F7F9; --surface: #FFFFFF; --band: #EEF1F4; --card: #FFFFFF; --ink: #1F2328; --muted: #5F6B7A;
-  --accent: #3451E0; --accent-ink: #FFFFFF; --line: #D8DDE3; color-scheme: light }
+  --accent: #3451E0; --accent-ink: #FFFFFF; --line: #D8DDE3; --good: #1A7F37; color-scheme: light }
 
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; margin: 0 }
@@ -83,6 +83,15 @@ th, td { text-align: left; padding: 0.95rem 1.1rem; border-bottom: 1px solid var
 tr:last-child td { border-bottom: 0 }
 th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500 }
 td.num { font-family: var(--display); font-weight: 700; font-size: 1.35rem; white-space: nowrap; font-variant-numeric: tabular-nums }
+.gain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 1.1rem; align-items: stretch; margin-top: 1.4rem }
+.gain > div { display: flex; flex-direction: column; gap: 0.3rem; justify-content: center }
+.gain .was, .gain .now { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; background: var(--surface) }
+.gain .was { color: var(--muted) }
+.gain .was .big { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: line-through; text-decoration-thickness: 2px }
+.gain .now { border-color: var(--good); border-width: 2px }
+.gain .now .big { font-size: 2.6rem; font-weight: 700; line-height: 1.1; color: var(--good); font-variant-numeric: tabular-nums }
+.gain .arrow { font-size: 2rem; color: var(--muted); align-items: center }
+@media (max-width: 800px) { .gain { grid-template-columns: minmax(0, 1fr) } .gain .arrow { transform: rotate(90deg) } }
 .note { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; max-width: 46em }
 
 .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; counter-reset: r }
@@ -178,10 +187,15 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
           <tbody>
             <tr><td>JavaScript coding tasks</td><td>Gemini Nano alone, on the phone</td><td class="num">114 of 132</td></tr>
             <tr><td>Real bug fixes from the Python libraries rich and requests</td><td>Phone first, with the cloud's help. The phone wrote 10 of the 13 fixes.</td><td class="num">12 of 13</td></tr>
-            <tr><td>The same Python bugs</td><td>Gemini Nano alone, before the test-driven fix path was built</td><td class="num">1 of 13</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="gain">
+        <div class="was"><span class="label">Before the fix path</span><span class="big">1 of 13</span><span>Python bugs fixed, Gemini Nano alone</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="now"><span class="label">With the fix path</span><span class="big">12 of 13</span><span>the same bugs, phone first with the cloud's help</span></div>
+      </div>
+      <p class="note">The fix path is PocketIDE's test-driven routine: run the failing test, let the phone model rewrite the function several times, and keep the first rewrite the test passes.</p>
       <p class="note">The real agent works unattended on the phone. Each task is checked by its tests and by hidden checks the model never sees. Every run, failure and fix is in the <a href="https://github.com/dbal2969-ai/pocketide-hybrid/blob/main/HYBRID-CHANGELOG.md">change record</a>.</p>
     </div>
   </section>
