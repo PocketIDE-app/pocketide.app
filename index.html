@@ -114,6 +114,48 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
   .three, .route { grid-template-columns: minmax(0, 1fr) }
   nav { gap: 1rem }
 }
+/* Phones: one calm column. Every block is the same kind of card, buttons span the width, and the results read as cards, not a table. */
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 1.55 }
+  h1 { font-size: 2rem }
+  h2 { font-size: 1.45rem }
+  .lede { font-size: 1.02rem }
+  .band { padding-block: 2.6rem }
+  .hero { padding-block: 1.2rem 2.6rem }
+  .stack { gap: 1rem }
+  header.top .wrap { flex-direction: column; align-items: flex-start; gap: 0.7rem; padding-block: 0.9rem 0.6rem }
+  nav { flex-wrap: nowrap; gap: 0; width: 100%; justify-content: space-between; font-size: 0.86rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 0.6rem }
+  nav a { white-space: nowrap }
+  .cta { flex-direction: column; align-items: stretch; gap: 0.6rem }
+  .btn { text-align: center; padding: 0.85rem 1rem }
+  .phone { max-width: 300px; border-radius: 28px; padding: 10px }
+  .screen { border-radius: 19px; font-size: 0.82rem }
+  .three { gap: 0.8rem; margin-top: 1.5rem }
+  .three > div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem }
+  .three h3, .route h3 { font-size: 1.05rem }
+  .three h3::before { display: none }
+  .three p, .route p { font-size: 0.94rem; margin-top: 0.3rem }
+  .route { gap: 0.8rem; margin-top: 1.5rem }
+  .route li { padding: 1rem 1.1rem }
+  .tablebox { border: 0; background: transparent; overflow: visible; margin-top: 1.5rem }
+  table, tbody, tr, td { display: block; min-width: 0; width: auto }
+  thead { display: none }
+  tbody { display: flex; flex-direction: column; gap: 0.8rem }
+  tr { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem }
+  td { padding: 0; border: 0 }
+  td.num { order: -1; font-size: 1.9rem; line-height: 1.15; margin-bottom: 0.35rem }
+  td:first-child { font-weight: 600 }
+  td:nth-child(2) { color: var(--muted); font-size: 0.94rem; margin-top: 0.2rem }
+  .gain { gap: 0.5rem; margin-top: 0.8rem }
+  .gain .was, .gain .now { padding: 1rem 1.1rem }
+  .gain .now .big { font-size: 1.9rem }
+  .gain .was .big { font-size: 1.4rem }
+  .gain .arrow { font-size: 1.4rem; justify-self: center }
+  .note { font-size: 0.92rem }
+  .try { gap: 2.4rem }
+  .contact { display: block; text-align: center }
+  .social { gap: 0.5rem 1.2rem }
+}
 </style>
 </head>
 <body>
