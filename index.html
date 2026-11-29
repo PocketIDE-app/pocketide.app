@@ -77,7 +77,13 @@ figure { margin: 0; display: flex; flex-direction: column; align-items: center }
 .three p { color: var(--muted); margin-top: 0.5rem }
 .three h3::before { content: ""; display: block; width: 28px; height: 3px; background: var(--accent); margin-bottom: 0.9rem }
 
-.tablebox { overflow-x: auto; margin-top: 2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface) }
+.shots { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; margin-top: 1.6rem; padding-block: 0.4rem 1rem;
+  padding-left: max(20px, env(safe-area-inset-left, 0px), calc((100vw - 1080px) / 2 + 20px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  scroll-padding-left: max(20px, env(safe-area-inset-left, 0px), calc((100vw - 1080px) / 2 + 20px)) }
+.shots figure { flex: 0 0 auto; width: 230px; scroll-snap-align: start; align-items: stretch }
+.shots img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); background: var(--ph-bg) }
+.shots figcaption { text-align: left; margin-top: 0.6rem; font-size: 0.88rem }
+.tablebox { overflow-x: auto; margin-top: 2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card) }
 table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.98rem }
 th, td { text-align: left; padding: 0.95rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top }
 tr:last-child td { border-bottom: 0 }
@@ -85,7 +91,7 @@ th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-
 td.num { font-family: var(--display); font-weight: 700; font-size: 1.35rem; white-space: nowrap; font-variant-numeric: tabular-nums }
 .gain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 1.1rem; align-items: stretch; margin-top: 1.4rem }
 .gain > div { display: flex; flex-direction: column; gap: 0.3rem; justify-content: center }
-.gain .was, .gain .now { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; background: var(--surface) }
+.gain .was, .gain .now { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; background: var(--card) }
 .gain .was { color: var(--muted) }
 .gain .was .big { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: line-through; text-decoration-thickness: 2px }
 .gain .now { border-color: var(--good); border-width: 2px }
@@ -104,7 +110,7 @@ ol.route { padding: 0; margin-bottom: 0 }
 .try ol { margin: 1.2rem 0 0; padding-left: 1.2rem; color: var(--muted) }
 .try li { margin-bottom: 0.6rem }
 .try li strong { color: var(--ink); font-weight: 600 }
-.contact { font-family: var(--mono); font-size: 1rem; user-select: all; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.8rem; display: inline-block; margin-top: 0.8rem }
+.contact { font-family: var(--mono); font-size: 1rem; user-select: all; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.55rem 0.8rem; display: inline-block; margin-top: 0.8rem }
 
 footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.5rem }
 .social { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.95rem; margin-bottom: 0.6rem }
@@ -141,7 +147,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
   table, tbody, tr, td { display: block; min-width: 0; width: auto }
   thead { display: none }
   tbody { display: flex; flex-direction: column; gap: 0.8rem }
-  tr { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem }
+  tr { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem }
   td { padding: 0; border: 0 }
   td.num { order: -1; font-size: 1.9rem; line-height: 1.15; margin-bottom: 0.35rem }
   td:first-child { font-weight: 600 }
@@ -221,7 +227,23 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="ai">
+  <section class="band" id="screens">
+    <div class="wrap">
+      <p class="label">On the phone</p>
+      <h2 style="margin-top:0.6rem">What it looks like.</h2>
+      <p class="note">Unedited screens from a recorded session on a Galaxy S24+. Swipe to see more.</p>
+    </div>
+    <div class="shots" tabindex="0" aria-label="App screenshots">
+      <figure><img src="shots/welcome.jpg" width="540" height="1126" loading="lazy" alt="The welcome screen offering Hybrid AI, a free cloud key, a local model or the demo."><figcaption>First start: choose your AI</figcaption></figure>
+      <figure><img src="shots/agent.jpg" width="540" height="1126" loading="lazy" alt="The AI tab while the assistant builds a snake game, each step labelled with where it ran."><figcaption>The assistant at work</figcaption></figure>
+      <figure><img src="shots/preview.jpg" width="540" height="1126" loading="lazy" alt="The Preview tab running the finished snake game."><figcaption>Preview runs what was built</figcaption></figure>
+      <figure><img src="shots/bugfix.jpg" width="540" height="1126" loading="lazy" alt="A Python bug fixed on the phone, with the test passing and the changed file listed."><figcaption>A real bug fixed, test passing</figcaption></figure>
+      <figure><img src="shots/app.jpg" width="540" height="1126" loading="lazy" alt="A recipe helper web page built in PocketIDE, answering in the Preview tab."><figcaption>An app made in PocketIDE</figcaption></figure>
+      <figure><img src="shots/cloud.jpg" width="540" height="1126" loading="lazy" alt="A request handed to the cloud, with the answer, its source link and the new notes file."><figcaption>Handed to the cloud, with its source</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band tint" id="ai">
     <div class="wrap">
       <p class="label">Choose your AI</p>
       <h2 style="margin-top:0.6rem">Use the model you want. PocketIDE is not tied to one.</h2>
@@ -233,7 +255,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="hybrid">
+  <section class="band" id="hybrid">
     <div class="wrap">
       <p class="label">Hybrid AI</p>
       <h2 style="margin-top:0.6rem">AI coding help without the three things it usually asks for.</h2>
@@ -248,7 +270,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="measured">
+  <section class="band tint" id="measured">
     <div class="wrap">
       <p class="label">Hybrid AI, measured on a Galaxy S24+</p>
       <h2 style="margin-top:0.6rem">Results from the benchmark built into the app.</h2>
@@ -271,7 +293,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="how">
+  <section class="band" id="how">
     <div class="wrap">
       <p class="label">How Hybrid AI routes a request</p>
       <h2 style="margin-top:0.6rem">Three steps, the same every time.</h2>
@@ -283,7 +305,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="testers">
+  <section class="band tint" id="testers">
     <div class="wrap try">
       <div>
         <p class="label">Testers wanted</p>
@@ -307,7 +329,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       </div>
     </div>
   </section>
-  <section class="band tint" id="support">
+  <section class="band" id="support">
     <div class="wrap">
       <p class="label">Support</p>
       <h2 style="margin-top:0.6rem">PocketIDE is free. You can help keep it that way.</h2>
