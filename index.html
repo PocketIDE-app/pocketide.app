@@ -216,7 +216,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <div class="three">
         <div><h3>Editor</h3><p>Tabs, syntax colours, find and replace, and search across the whole project. An advanced editor adds folding and multiple cursors.</p></div>
         <div><h3>Live preview</h3><p>Runs your HTML, CSS and JavaScript inside the app, with a console and phone, tablet and desktop sizes.</p></div>
-        <div><h3>Terminal and Run</h3><p>Android's own shell in the project folder, a Run button, and a Problems list that jumps to the failing line. Python, Node and Go need the optional Linux add-on.</p></div>
+        <div><h3>Terminal and Run</h3><p>Android's own shell in the project folder, a Run button, and a Problems list that jumps to the failing line. Python, Node and Go run in Linux, which you set up once.</p></div>
         <div><h3>GitHub sync</h3><p>Clone a repository, pull, push, read a line-by-line diff and revert single files. No git install is needed.</p></div>
         <div><h3>An assistant that does the work</h3><p>It reads, searches and edits your files, runs commands and checks the result. Big requests start with a plan you approve.</p></div>
         <div><h3>Checkpoints and undo</h3><p>Files are saved before every change, so one tap puts a project back. In Agent mode the app runs the project's tests after an edit and sends failures back to be fixed.</p></div>
@@ -227,7 +227,28 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="screens">
+  <section class="band" id="linux">
+    <div class="wrap try">
+      <div>
+        <p class="label">Set up once</p>
+        <h2 style="margin-top:0.6rem">A real Linux on your phone.</h2>
+        <p class="note">Web pages, chat and offline answers work the moment you install PocketIDE. To run Python, Node, Git and other real tools, set up Linux once. It is the step that turns the app from an editor into a full development machine.</p>
+        <ol>
+          <li><strong>Tap Run, then Set up Linux.</strong> Android asks to install a small add-on, about 1 MB.</li>
+          <li><strong>Choose "Install the basics"</strong> for Python, Node and Git: about 150 MB and a few minutes on Wi-Fi.</li>
+          <li><strong>Add more when you need it.</strong> Each tool is one tap, or take all 35 at once (about 2.7 GB).</li>
+        </ol>
+      </div>
+      <div>
+        <p class="label">What you can install</p>
+        <h2 style="margin-top:0.6rem">35 tools, one tap each.</h2>
+        <p class="note">Python 3, Node.js and npm, Git, C and C++, Go, Rust, Java 21, PHP, Ruby, TypeScript, SQLite, the GitHub and Firebase command-line tools, FFmpeg, ImageMagick, Pandoc, PDF and Office file tools, language servers for JavaScript and Python, local AI servers (Ollama, llama.cpp) and other coding agents.</p>
+        <p class="note">It is Alpine Linux, running without root. Nothing is changed on your phone outside the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="screens">
     <div class="wrap">
       <p class="label">On the phone</p>
       <h2 style="margin-top:0.6rem">What it looks like.</h2>
@@ -247,7 +268,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="ai">
+  <section class="band" id="ai">
     <div class="wrap">
       <p class="label">Choose your AI</p>
       <h2 style="margin-top:0.6rem">Use the model you want. PocketIDE is not tied to one.</h2>
@@ -259,7 +280,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="hybrid">
+  <section class="band tint" id="hybrid">
     <div class="wrap">
       <p class="label">Hybrid AI</p>
       <h2 style="margin-top:0.6rem">AI coding help without the three things it usually asks for.</h2>
@@ -274,7 +295,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="measured">
+  <section class="band" id="measured">
     <div class="wrap">
       <p class="label">Hybrid AI, measured on a Galaxy S24+</p>
       <h2 style="margin-top:0.6rem">Results from the benchmark built into the app.</h2>
@@ -297,7 +318,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="how">
+  <section class="band tint" id="how">
     <div class="wrap">
       <p class="label">How Hybrid AI routes a request</p>
       <h2 style="margin-top:0.6rem">Three steps, the same every time.</h2>
@@ -309,7 +330,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="testers">
+  <section class="band" id="testers">
     <div class="wrap try">
       <div>
         <p class="label">Testers wanted</p>
@@ -333,7 +354,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       </div>
     </div>
   </section>
-  <section class="band" id="support">
+  <section class="band tint" id="support">
     <div class="wrap">
       <p class="label">Support</p>
       <h2 style="margin-top:0.6rem">PocketIDE is free. You can help keep it that way.</h2>
