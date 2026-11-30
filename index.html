@@ -298,7 +298,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
           <h3>Models and cost</h3>
           <ul>
             <li><strong>Hybrid AI:</strong> Gemini Nano on the phone first, cloud Gemini when needed. No account or key.</li>
-            <li><strong>Gemini Nano only</strong>, with nothing leaving the phone, or handing what it cannot do to a provider you pick.</li>
+            <li><strong>Gemini Nano only</strong>, with nothing leaving the phone, or handing what it cannot do to a provider you pick. On phones that offer them, choose AICore's Gemma 4 preview models: Fast (E2B) or Full (E4B).</li>
             <li><strong>More than 25 cloud providers</strong>, local models through the built-in engine or Ollama, and your own computer as a model server.</li>
             <li><strong>Fallbacks:</strong> when a provider runs out of credit, the next one with a key takes over.</li>
             <li><strong>Several models together:</strong> a cheap draft model, a strong model for checks and an advisor, and agent profiles such as reviewer or debugger.</li>
@@ -400,7 +400,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <h2 style="margin-top:0.6rem">Use the model you want. PocketIDE is not tied to one.</h2>
       <div class="three">
         <div><h3>A cloud key, free or paid</h3><p>More than 25 providers, among them OpenRouter, Groq, Cerebras, Mistral, Gemini, OpenAI, Anthropic, DeepSeek, xAI and Kimi, plus any OpenAI-style server. Some free models need no key at all, and step-by-step guides for the free keys are built in.</p></div>
-        <div><h3>A model on your own hardware</h3><p>The built-in engine runs open models such as Qwen3.5 and Granite 4.2 inside the app, with nothing else to install. Ollama and llama.cpp work too, on the phone or on a computer you own. Phone-sized models are slow and much weaker than cloud ones.</p></div>
+        <div><h3>A model on your own hardware</h3><p>Phones with Android AICore have Google's on-device model built in: Gemini Nano, and where AICore offers them, the newer Gemma 4 preview models (E2B for speed, E4B for stronger answers). On any phone, the built-in engine runs open models such as Qwen3.5 and Granite 4.2 with nothing else to install, and Ollama or llama.cpp work on the phone or on a computer you own. Phone-sized models are slower and weaker than cloud ones.</p></div>
         <div><h3>Hybrid AI, with no key at all</h3><p>Gemini Nano answers on the phone and cloud Gemini takes over when it has to. No account, no key, and it works offline.</p></div>
       </div>
     </div>
@@ -488,7 +488,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <p class="note">The app has its own Help and FAQ under ⋮ › Help &amp; FAQ, with a search box. You can also ask the assistant where a setting is.</p>
       <div class="faq">
         <details><summary>Do I need an account or an API key?</summary><p>No. Hybrid AI and Gemini Nano need neither, and some cloud models are free with no key. A key from a provider gives you stronger models; the app's Help has a step-by-step guide for each free key.</p></details>
-        <details><summary>Which phones run the AI on the phone itself?</summary><p>Gemini Nano needs Android AICore, found on recent Pixel and Galaxy S phones. On other phones Hybrid AI uses the cloud model, and the built-in engine runs open models on any phone with enough memory (8 GB or more works best), slowly.</p></details>
+        <details><summary>Which phones run the AI on the phone itself?</summary><p>Gemini Nano needs Android AICore, found on recent Pixel and Galaxy S phones. Where AICore offers its Gemma 4 preview models, PocketIDE can use those too. On other phones Hybrid AI uses the cloud model, and the built-in engine runs open models on any phone with enough memory (8 GB or more works best), slowly.</p></details>
         <details><summary>Is my code sent anywhere?</summary><p>Only to the AI you choose, and every reply says where it ran. With Private mode on, or with Gemini Nano only and no hand-off, nothing leaves the phone. The built-in engine and Ollama also run on the phone.</p></details>
         <details><summary>How do I run Python, Node or Git?</summary><p>Tap Run, then Set up Linux, and choose Install the basics: about 150 MB and a few minutes on Wi-Fi. More tools are one tap each under ⋮ › Tools &amp; Linux.</p></details>
         <details><summary>How do I put a project on GitHub?</summary><p>Make a fine-grained GitHub token that can read and write your repository's contents, then enter the repository, branch and token under Git › Setup. The app's Help walks through each step.</p></details>
