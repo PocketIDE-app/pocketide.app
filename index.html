@@ -100,6 +100,17 @@ td.num { font-family: var(--display); font-weight: 700; font-size: 1.35rem; whit
 @media (max-width: 800px) { .gain { grid-template-columns: minmax(0, 1fr) } .gain .arrow { transform: rotate(90deg) } }
 .note { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; max-width: 46em }
 
+.bugform { display: grid; gap: 1rem; margin-top: 1.6rem; max-width: 46em }
+.bugform label { display: block; font-weight: 600; font-size: 0.95rem }
+.bugform label span { font-weight: 400; color: var(--muted) }
+.bugform input, .bugform textarea { display: block; width: 100%; margin-top: 0.4rem; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.85rem; font: inherit; font-size: 1rem }
+.bugform textarea { resize: vertical; min-height: 6.5rem }
+.bugform input:focus-visible, .bugform textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.bugform .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+.bugform button { font: inherit; border: 0; cursor: pointer; justify-self: start }
+.bugform .err { color: var(--ink); font-weight: 600; margin: 0 }
+@media (max-width: 800px) { .bugform .pair { grid-template-columns: minmax(0, 1fr) } .bugform button { justify-self: stretch } }
+
 .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; counter-reset: r }
 .route li { list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.25rem; min-width: 0 }
 .route li::before { counter-increment: r; content: counter(r); font-family: var(--mono); font-size: 0.8rem; color: var(--accent); display: block; margin-bottom: 0.5rem }
@@ -174,6 +185,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <a href="#ai">Your AI</a>
       <a href="#hybrid">Hybrid AI</a>
       <a href="#testers">Test it</a>
+      <a href="#bug">Report a bug</a>
       <a href="#support">Support</a>
     </nav>
   </div>
@@ -354,7 +366,37 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       </div>
     </div>
   </section>
-  <section class="band tint" id="support">
+  <section class="band tint" id="bug">
+    <div class="wrap">
+      <p class="label">Report a bug</p>
+      <h2 style="margin-top:0.6rem">Something broke? Tell us what happened.</h2>
+      <p class="note">Fill this in and press the button: it opens an email to help@pocketide.app in your own mail app, already written, and you send it from there. Nothing is sent from this page.</p>
+      <form class="bugform" id="bugform" novalidate>
+        <label for="bug-what">What went wrong?
+          <textarea id="bug-what" name="what" required placeholder="For example: the preview stays blank after I run my page"></textarea>
+        </label>
+        <label for="bug-steps">Steps to make it happen <span>(optional)</span>
+          <textarea id="bug-steps" name="steps" placeholder="1. Open…  2. Tap…  3. …"></textarea>
+        </label>
+        <label for="bug-expected">What did you expect? <span>(optional)</span>
+          <input id="bug-expected" name="expected" type="text">
+        </label>
+        <div class="pair">
+          <label for="bug-phone">Phone and Android version <span>(optional)</span>
+            <input id="bug-phone" name="phone" type="text" placeholder="Galaxy S24+, Android 16">
+          </label>
+          <label for="bug-version">PocketIDE version <span>(optional)</span>
+            <input id="bug-version" name="version" type="text" placeholder="1.5.231">
+          </label>
+        </div>
+        <p class="err" id="bug-err" role="alert" hidden>Say what went wrong in a sentence or two first.</p>
+        <button class="btn" type="submit">Write the email</button>
+      </form>
+      <p class="note">If the button does not open an email, write to <span style="user-select:all;color:var(--ink)">help@pocketide.app</span> with the same details. A screenshot helps: attach it to the email. The version is at the bottom of the app's ⋮ menu. Please leave API keys and passwords out.</p>
+    </div>
+  </section>
+
+  <section class="band" id="support">
     <div class="wrap">
       <p class="label">Support</p>
       <h2 style="margin-top:0.6rem">PocketIDE is free. You can help keep it that way.</h2>
@@ -380,5 +422,26 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     <span>PocketIDE is an independent project and is not affiliated with Google. Android, Gemini and Firebase are trademarks of Google LLC.</span>
   </div>
 </footer>
+<script>
+// The bug form writes an email in the visitor's own mail app; this page sends nothing.
+(function () {
+  var f = document.getElementById('bugform'); if (!f) return;
+  var err = document.getElementById('bug-err');
+  function v(n) { return (f.elements[n].value || '').trim(); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var what = v('what');
+    if (what.length < 10) { err.hidden = false; f.elements.what.focus(); return; }
+    err.hidden = true;
+    var first = what.split('\n')[0].replace(/\s+/g, ' ');
+    var subject = 'PocketIDE bug: ' + (first.length > 70 ? first.slice(0, 67) + '…' : first);
+    var body = 'What went wrong:\n' + what.slice(0, 4000) + '\n';
+    if (v('steps')) body += '\nSteps to make it happen:\n' + v('steps').slice(0, 3000) + '\n';
+    if (v('expected')) body += '\nWhat I expected:\n' + v('expected').slice(0, 2000) + '\n';
+    if (v('phone') || v('version')) body += '\n---\n' + (v('version') ? 'App: PocketIDE ' + v('version') + '\n' : '') + (v('phone') ? 'Phone: ' + v('phone') + '\n' : '');
+    window.location.href = 'mailto:help@pocketide.app?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
 </body>
 </html>
