@@ -141,7 +141,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
   .hero { padding-block: 1.2rem 2.6rem }
   .stack { gap: 1rem }
   header.top .wrap { flex-direction: column; align-items: flex-start; gap: 0.7rem; padding-block: 0.9rem 0.6rem }
-  nav { flex-wrap: nowrap; gap: 0; width: 100%; justify-content: space-between; font-size: 0.86rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 0.6rem }
+  nav { flex-wrap: wrap; gap: 0.35rem 1.1rem; width: 100%; justify-content: flex-start; font-size: 0.86rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 0.6rem }
   nav a { white-space: nowrap }
   .cta { flex-direction: column; align-items: stretch; gap: 0.6rem }
   .btn { text-align: center; padding: 0.85rem 1rem }
@@ -173,6 +173,22 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
   .contact { display: block; text-align: center }
   .social { gap: 0.5rem 1.2rem }
 }
+/* Every feature: grouped cards, each a short list. */
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem }
+.group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.4rem 1.2rem; min-width: 0 }
+.group h3 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap }
+.group > p { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem }
+.group ul { margin: 0.8rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.97rem }
+.group li { margin-bottom: 0.4rem }
+.group li strong { color: var(--ink); font-weight: 600 }
+.tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0.1rem 0.45rem; font-weight: 500 }
+.faq { margin-top: 1.6rem; max-width: 50em; border-top: 1px solid var(--line) }
+.faq details { border-bottom: 1px solid var(--line); padding-block: 0.9rem }
+.faq summary { cursor: pointer; font-weight: 600 }
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.faq details p { color: var(--muted); margin-top: 0.6rem }
+@media (max-width: 800px) { .groups { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 640px) { .groups { gap: 0.8rem; margin-top: 1.5rem } .group { padding: 1rem 1.1rem } .group ul { font-size: 0.94rem } }
 </style>
 </head>
 <body>
@@ -182,10 +198,11 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     <a class="brand" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAArHUlEQVR4nO2deZgU1b33P+dUVe+zD8MygICiuCCK+5KIazajRuOGxN3ENctNcpPcLHd53yc3Zve6a4w7Gk00GhPjcsW8ERNFkKgIIovAAOMw+/ReVee8f1Q3omGmm2F6lu76POqjjzw9NdX1PfU73/NbRHVtg8bHp0KRI30BPj4jiS8An4rGF4BPReMLwKei8QXgU9H4AvCpaHwB+FQ0vgB8KhpfAD4VjS8An4rGF4BPReMLwKei8QXgU9H4AvCpaHwB+FQ0vgB8KhpfAD4VjS8An4rGF4BPRWOO9AUMP2KkL2CUU1kl4mUpACEkQgjyD7tGobUGrdHaHdmLG+UIIUBIBAIh8gGCRmuN1mpEr60UlIUAhMh/WQKlHGw7hWtn0MoFIZGGiWFaGGYQywpX2iJXPELgOlkcJ4Nysriug9YKKQ0MM4hpBZDSwhNEblEZ44xpAUhpAODYGexsEq0VoXANjeP3onHCPoybtA+1jVOpqt2DaKwBKxgmEAyXxRdXCoQQ2Nk02UySVKKL3q6NdLatp+P9d2nfupqujg0k4+0gBFYggmmFEIBSirG6qow5AXirvYFSNqlENwC1jVPZY+bRTN/vBJqnzaWhaSbBSAjDAK1BK1Aq9+9j83saNoTw/pYShPSCSFdBJpWlq30tW9YvY+3K/2Xj6pfp3LYerTXBUBWGaaGVO+YWFzF2GmMJpGHg2BkyqT7C0Vr2OuBEZh9+NtNmHU91XQNCgGOD64ByFRpFfh/g7QnI/fcY+ZWHnR3ujda5f9MIJEJKTAtMy1tE4j1drH/nRd569Xesfet54r3tBMNVmFYQpdwxs9KMCQFIaeK6NulUDzV1zcw56jzmfuxSJkzZBwTYGXAcb3PrvSE+2AD7DBX5jbD3uBimQSDo/Z+2zWtZvvhelr10P93tGwlFajCMAEo5I3i9xTGqBZB3c5KJLiLROg6bdzlHnnw1dU3NOFnIZrzYUwrpvbd9hhGdi/0FVkASCEJn22aWvHgnSxbdRV93K+FonfcnR7F7NGoFIKWJbadw7DSzDz+bE8/8PhOm7EMmDU7WRcgdbTqfkURrhVYaM2AQDMG2retZ9MR/s/yl+5GGhRWMoNzR+TYYlQKQhkkq3klt4zQ+df6POPCIM3EcyKYdhDR2iOd9RhNaa7RysYImVgBWLv0Tf1z4r7RvfYdIrH5UukWjSgD52D0Z72D/Qz/H6RffSE3DRJJxlXMn/BV/LJA/IwhHDRK9HfzpwW+y7KX7CUVqEUKMqpBo1AhASIlyHexMihPP/AHHn/4dXAfsrIs0jJG+PJ9BoFwX0zIIhOClp2/izw9/B2kYmGbOKRoFjAoBSGngOBlAcOZldzD3Y2eT6PNWCX/VH9vkUyhi1QYrXnuGR267CCebwApERoUIRlwAQho4dgrLCjP/ut8w88B5JHqd3Krvx/rlgus6RKtMNq5ZwoO/PIdE3zYCweiIi2BEl1chJK6dwbTCXPDV3+3w8Jv4D395YRgmyT6HqXsexoXfeJJo1Tiy2eT2dJaRYsQEIISXuIYQXHDdo+y537E7PPw+5Yg0TBJxh0l7zGbB1x4nEIzhOJkRDXNH8A0gsDNJzrzsV8w88OMk+vyHvxIwDJNUn8OUPQ/i3KseRCuVc4VG5o0/IgKQhkky3sGJZ/4Hcz92FvFeB8N/+CsGaXrh0L5zT+BT839GOtmDlCOzFg/7T5XSO+Ta/9AzOf70b5Poc/2HvwKRhkm81+HoU67g0HmXk4x3jEgEMKwCEELg2Cnqxu3BaRffhOvo4b4En1GEEAaZlOLT83/MxKlzyKYTw74fGGYBSGw7zSfP/Sm1DeOxbeWnNVQwQghcVxOOVPHpBTcAw39CPGwCkNIgmehi9hHnMPvI00nGnRG3wHxGHikNUkmHmbOP5ZDjLieV6ETK4QuFhkkAAtd1iETrOPGM/8R1tH/C67MdKQyyacW8z/4bNQ1Tctbo8EQGw/IUSmmQTvZw2PFfZMLUGWTTyheAzwcIgZPV1DeN56iTv0wm1YsQwxMdDMNTKHCdDDX1zRx50nVk0hoh/bjf58NIQ5JOag6bdwVNk/bFziaH5S1QcgFIaZBO9zHnqPnUNzXh2P7q77MzBK6riNXEOOTjl2BnEsPyFij5k6iUQzhSx9yPXYqd1b7r49MvUggyac2BRy2gpt7bC5S61LWkApDSIJPqY68DTmLClJnYGX/z6zMAQuLYioam8exz8GfIpvu8eu8SUtJPz7fVmH3EOQgBepSVw/mMPgTgupoDDj8HwwyWvM9Q6QQgBK6dobZxGtP2mUc2w4jle/iMHYSUZLOCKXseSVPzvth2sqRRQ8k+WQqJnU2yx8yjqK6rw3FGLuPPZywhUK5LOBZkxr7H42TTY1MAINBKMWPfE/Cu3w9/fIpHK5g+ax5CGiUNnUsmAKUcQpEaJk0/FCeL7/74FI0QEicLE6YeTKx6PMrNUqrooSQCEELiOBlqG6dS3zQT1/EF4FM8QghcB2rqJtI4YSaOXbrUiBIJwNsAN06cRTgSwHX9+N9n11DawQoKmpoPwHWyJdsHlCgEEijl0jhxH7yEz9HTCGlMoTWVu3cSCAHjJs4saaPpku0BhJDUNUzNXby/+heN1ttbhUhD5JoHuKOqm9pwoRTUNs7IVQyWRgUlEYDWCmmYVNVNRSn/8S8WrRTCEESrDKSEdLIb17WJxgysgMz11qwMhBAoF2I1E3IzB0rzu5ek8kCjMc0AkVg9XsG/L4FCaK2xgpJ0Ks5fnrqVd97whk4EgjGm7jWXY065iolT9iaVVBVzoKgUhKPVmIEwrmPn9gFD+yYoTemNVkgzQCAUGSuDQkYUrRWWJenp2MR9N3yBTeuWEQhFMaSJ0q1s3fgmb77yBOdeeTv7zT25QkQgQLN9FplrZ6AEG+ES3EWB1hrTDBIIhH0BFETn4vwsv7njGja/9w9q6iYRCEQwTAvLChKrbsRxsvzm9itpbVlDIDi6OiyXAoHnAZiBKKYVRmlVkkCidMvIDuN0ygadHw86dH3ulVIEw4KVy55j/aqXiFWPw3Ey21uMa61xXZtAMEIy3snLz9+JGRAfubc7XFcZ3vNS/k7l/h4dErT2xgFJQxAISqxAfibx0DR2lRLWr34p97N2vrIr5WAFwmxas4R0IptrKJB3jPJjiiTSEChVHjN8hwO/I1UBtNIYpiAQEvR0dtHTuRnTDFDfNINI1CSV1AjEoK0uISR2RtPasgrDsAZ8cIWQZDMJHDuDFQiglCYSNUinHNo2r8NxstTUN1NTX0c2Da6jEGW/V9g9fAEMgFKKQFCS6GvnqYXXs+ofz5Ps60QaBnWNUznihIs4/PhLcLKaQSlAe+Lq6W6jvfVdDGug/HevmXAk1oAVjKKV5xq9/PzdvPLCvXS1b0S5LpGqembNOYkTz/gW0apGsplK2DAPHv/O9INWCisg6e3ayq9+dAYvPXMHib4OLztRa9q2rua3d36ZJ+77FlZgcJMQtdZYFrRtfpu+3nYMw6K/vYUQAsexmTB5FsGgxDA0T9z3LX5755dp27oarTVCGiT6OnjpmTu480dn0NPZQiBYWecHu4ovgJ2gtUYYgLZ55I6r2dryNjV1E3K9K70H1LLCVNdNZPGfb+HVFxcSjspd3hNoFNKAlvWv49qF24QLNM3T5hKKwpK/3M/iZ26hum4ilhXe/onSMKmpm8D7m1fxwI2XkE33YZof3TT75PEFsDO0IhSSPH7vN1mz4kWiVZ4NuaMbobVCaZdgOMari35NJm0PItSQuA5sXr8sJ67+V2qlXQKhGM3TDybZp3j1xXsIhmIo/ZE0Ca1xnCzRWD0t65bymzuuwTAVQpShQzQE+AL4CEo5RKoMnnvs57y66B6iVY0o197pn9VKYVohOts30rVta26lLTbc0BimJNHbS2vLKkwz1O8q7WXXZqltmMz4ybPYtnULXR2bMK0Qup/wxnVtIlUNvPXak/zhge8Tjhhlf3YwGHwB7IDrukSrTF598RGefeyHRGIN3hSbAmjl4rr2Lu2DtdKYJmxrXUNv1xZMq38HSAiJY2eYMHk/ojEDO5Ps98HfEeU6xKrG8dIzt7LoqduIVhsod+QH040mfAHkUK5LNGaw+o3FPH7PvxAKVVHosMvrbmwTrWqkpn78LhX+ePlSsPm9ZWSzqQJNoLwzh8kz5qIUVNePJ1rViOvaBfcNSrlEYnU8/fAPeH3xU0SrDdxROrV9JPAFQP401qC15V0euvUKQCAMWXDjKKVJOtnL/oecSlV1DNf1DqWKQ6A1tKxblhNN/z9La4UVCDFlxqFkM1BVW8P+h5xKOtlbxFCJ3KY9GObRu65l3aplRKLmiE9nHC1UvACU8hLRkvEOHrzpUpLxTiwrWDDEkNIklexhyp6HMu+zXyGd1ruwCdYYUpJK2mzdtAJzAP/fKw/MUlU7kXET98Z1IZvWzDv1K0zb+0hS8a6C7cS11hiGhevYLLz5UjraNhAMGr49SoULQGudq1jL8tCtV9Ha8jbBcFXB1dEb9JEiVt3I/KvvJBypQTnFH4ZprTEs6GxbS+e2jZhmsN8NqhAC284wvnkfYjW1KFejlCYUruHCr9xP/fjpZDPxgrMWlHIJBCP0dm1h4U2Xk8n0+vYoFS0ADeTsznu+xTtvPEc0Vo8qEB/nK7QEgvOvupPxzXuSSbm7lHLgZcvClg1vkkn1Fnh4JUrZNE87GNP0wiEhJNmsorpuPAuuvZtAKJYrHC+wH3AdwpEaNq1bym9uvy5nj5Zh0uIuULECyG96n33sZ7z64t3EqhqL3BwKsuk4n7vkl8ycfTSJeH6q/S4iYNO61yi00dYoDGkxZcZcdnwxSSlJJ12ap+/HuV+6DVc53gFegU24N7G9gbeWPMGTD3yfcERWtD1akQJQrku02uSVRY/y3GP/TaSqOLvTG/Tcwcmf/x6HHzf48a5CSLJpxZaNb2KYgQEbP7mO98COn7w/js2HVnlpGCT7HA445EROW/AT0snuoronuK5DrHoci3P2aKyqcp2hihOAcl0iebvz3q8RDMeKOiE1DJN4bztHnnApJ5/xVeKDHO+qtca0BN2dW2hvXettgNVA/n+axokzqakbnxst9eEVPj9u9JhTFnD8Z79OvLe9qHGjH7JHX36KWLVZkWcEFSWAD+zOtTm702vhXtDuNEwS8S5mzTmFMy66nnRq8EM+tFaYFry/6S2S8c6CCXCuazNpj9leUls/oYo0DJJxl0+d+13mHns+id72IsTpbdqtQJhHf3Ut61ctJRytvIOyihGA56Xn7c6LSfZ1Yg2QSpBHSoNMspeJk/fjvKtuA22htditTmVSeglw3oZ74M8RQjBlxqGFjuQASTaj+fxlv2DPfT9GMt5dUARaK6Rp4bo2C2++jI62FoLhyrJHK0IAWmukAK2zPHzrlbS2rCQYKdbuTBOtbuSC6+4mEq3b7dnG+b6XLeuXYRgDx//edJ1aJk2dnYv/+/+5+Zm70ghx/jV30jBhBulUYXtUK5dAIEJP11YevOkSMtuzRytDBBUhALQiEJb8/p5vseqN53fJ7gTB+Vf9arvduTvFJTpXANPb00HbltWYgcAA/r/EsbPUNU6lrnFaQQGA5wzZWUV17XguuPZuQuGq3MjRQukSDqFItZc9evs1GEa+KL387dGyF4ByHaJVBs899jNeefFuYtVeDk1hPLvzzEt+zt6zjyIRdwdnd+5APv5v27KKvp73McxAvxtwIQSOnWHi1NmEImYuLCn85snbo5Nz9qhyHU9kBcTj3adG3nrtSZ588HuEohKty38/UNYC8Ow+k1defITnH/vvXGpz8XbnKWd9j8OPOztndw7NxELDgC3rX/cOrga8/d4p7dQZc3PPbvGrsTQMEn0O+x1yAqctuJ5UsreoWVuuaxOrGsfiZ27hxaduJVZtlr09WrYC8A66TFa9sZjH7/k6gXDMm7pQAMOwSPRu48jjL+Wkz32VRN/ur/x5BF67v03rX9/e1aHf61cOgVCUSdMPxhlEe3nDMEn0uhx9yoWc8Nmvk+gr0h7VOXv0N//O64ufyomgfN8EZSkApRShiJfd+fCtV4DWSFHY7jQMk0RfB7PmfIIzLv7RDnbnUHRk0khDkuhL0bpphVfMMkD+j+tmqa1vpnH8XkXF/ztDGjJnj/4bBx9zXs4etQpc5o726HWsX/UakahRtiIoOwFopbEsSaKv64PszkD/D1seKQ1SqT4mTj2A8666Da0DQ9rX1DsAg/b336G7czOGWagAJsv4ybOIVEVRapBdJz5ij87Y9+MkE8VkjyoMw0K5WR68+XI62jYSCpWnPVpWAtBaI6UGbB669Yue3VlEdqeUnt0Zq2rggmvvIhyt8ybaD2E7ke0JcO+9gZ2JF3gIBcp1mDLjEAxjcB0ntn+SEChXI40w86+5k4bxM8imi8setQJe9uiDN12+gz1aXs5QWQkArQiGvWL21W88RyRWNwi7cy/Su2l39nt5QMv6peRMxv7/nFaYVpDmaQczFHtQsd0ebWLBtb8mEK7CsQtPXfHOIWpoWfda2RbXl40A/qmYvXpcEY6PAASZVJwzL/kFM3N251A5Ph+gkdIgncyyZcObhQtgXJuqmvGMb973nxLgBouUklTSpXn6/pz3pdtRys6lVheZPVqmxfVlIQDvS/pIMXtRdqdBMt7JKWd9l8OO+zyJIbQ7dyQf/3e1t9C5bUNOAP08RELiZNOMmziTqpp6XLdwinOxGIZBos9lv0OP57QF15NO9hSfPVqmxfVjXgBKKWJVJu/sQjE75LMo2znihEs56cyvkYy7RdmEgyEf/2/d+AapZPeA8b/A8+Obpx+U6wI9tKutYRgkeh2OPuVCjj/Nyx4tJqv1n4rrq8pDBGNaAForgiHJhjVv8NDNlyKQCFlEMbthkox3MmvOyV52Z1JR6lshBGxatzSX+jzwim4YJlNmHEqp6talNEnGXT55znc55NjzixTBB8X1v73rWtavXk4oPPbDoTEsAC80sLMpHr/nX0jEuwYOLXJIaZBO9TJxygGcf9VtoE20Lu0cYykNslnN5veWY1r95/+AF/+Ho3VMmLx/7gCsVF+R15X6rMt+zox9jyWZ6C74BswX12czKZ647xu5di4Db+hHO2NWAEopgiHBmhWLaVm/3CtML1DV5bUXTxKNNXDBtb8mHK3PZXeWck6IxjCgp7PVK4AxB9gASy//p2HCDGobmnHtoYv//+ln7WCPXnDNXdQ3TSeT6iuqz1AoXE3L+uWsWbGYYEiM6fOBMSsAAGnAlg3LvJz+Qs+J8NqLh8LVLLjuXpom7X52Z1HkE+A2r/LSEcz+R34KvBYozXscSDDUfwHMUJG3R2M1TVz01YXEappyiYIFbqbw2kJu2bCMAscJo54xLQDgg9WniLewN4kxRE39ZM9fH4bplRpPqJvWveZNOix4y4spgBl6tFK5XKki7knu4sbyyp9nTAtAK5g4ZbaX6Vjoe9Pe6Naezi3c98vzyaS7MK3Sn2yKXAfolvWvf6i9+s5QyiUYrmLi1AMHnf+zK2ilCAQkvd2t3HfD/B02wwXuiQApJBOnzC4mv3BUM2YFIIUkk9bMPODjNDXvQyYdRxRxvB+K1LBlw5s8fNs1SOmWti9OrgCmr6eHts0rvRLMARLgHCdLXeMU6pum7VKf0cFdmkaaAsdJsvCmy+jctoFgqKooEyGT6qOpeW9mHvBxMmldVKr1aGXsXnluExeKVnHaF65HCm9ARaGHxiv8qGfl60/z+3u/Qyhcur44+QKY9q3v0Nv9fhEJcGkmTjmASDSE6xYZjgzqugChsCx49M4vs3713whHa4swEQSu62CaAU6/8CeEIlUoV4/pQehjVwB4m7h00mWfOcdy+oU/JZPspZhfyc1VP/39+Tt5/ve/JFZtFHVyvKtowDCh5b3l2HbhDtBaKSbPOCT3PJUuttDaJRI1+OND/8nyv/2WWDGFQkKgATub5Jwv3cbeBx5DOrlrHfFGI2P76vFeyYk+lyNPPJ+TzvwOiXh7wXRfyOcONfDsb/8vS/7yO6IlqX7yCmBa1i3N2YsDJcC5WMEIzdMPwnEpYrM8OLy0BoP/9/Sv+Msf/6foElEpJKlEN6fO/yEHHflp4r1DVyg0kox5AYCX6JXsc/nEWd/g8HkXkegr7ngfNIFQjMd+/TXefetvRGJD2RxKYxiSVDLN1k0rior/q2snMG7CzJJtgL2H3+SNV5/hjw9+j3CstiirNd8U7LhPf5mPf/ryXFOwsf/wQ5kIAAQISTqtOPPiH7P37JNIxLuK6Iujc42xFA/dcjltm9cOWV+cfAJcx/vr6O7Y5LVALFAAP2HyfsSqa3CdwkXsu4rrukSiJhvWLOeRO67GtALefOOCVXIW8b4O5hx1Fp85/9+9nKkxHvbsSNn8JkIIvCYGQc6/+nYmNM8ineor3BcnN3wi0dfBAzdeQjLehWXJftsVFovXAgW2bPwHmYL9eSTKdZg8/SA8zQ6tK+Wdmht0bmvhwRsvxc6mcoIs4PgYJslEN9NmHsE5l/8Pdta71lJtzkeCshEA5E42bUWkqt5rZBWrw7bTBVesvP/e2vI2D936RcBGyqGxRzetWUrBDtBaYZgWzdPnDnkCnJeJKrCzCRbedBndHS0EQtEiquQMsukEdY1TmH/tXZiB6JCmZo8WykoA8EFfnAmTZ3L+1Xd5nRiKtEcjsTpWv/Ecj9/7TYJhWVQXiYGuI5N22brxTYwB8n/yCXCx6nGMb/7nDtC7h0agME3NI3dcy8a1Szy7s2CVnMRxsgSCERZcdze1DZPIpssr9MlTfr8RuZz3uMves4/mc5f8gkwqTr76ayCU6xCtHseri+7hucd+nst533VnyFvRBd3tLXS0rS9YAebYmVwH6HE4O+kAPVi0UoSjBn9Y+O+88crjRKoaCjo+Qnin465jc84Xb2PqngeSSpSH47MzylIA8EHhx2HHfZ5TzvouyXhnUV+ich0iVY08+9gP+fsLDw3KHtVaY1nQur0D9AAJcELiulkmT5uDFRy6AhhvBoLBoqdu469P30SsqBJR73pSyW4+u+CHHHDYScT7SlMlN1ooWwFAvvDF5aQzv8YRJ1xadO98rRWhcBWP3/sNVv3jr0QHYY/mC2DyBfcD/DSkMJg8fe6Q5dW4rkO02uD1xU/x9MM/IBKrL2oqpDRM4n3tzPvMVzn2E5eQ6BvcAJCxRFkLwEOSTirOuOh6Zs05hWRfZ+GDMq0RQiKE5OFbr2DrptUEI8Xbo15Xadj83usFJ8Ao5RCO1jJx6oHYQ5D/o5Rnd65btYxH77oWKxjGe/sUMQOht52DjzqXT5/3g5zdWd4PP1SAALyYFrQ2mX/17Uza40DSqd6imkNZVpBUopsHb7yERO82rIAsKILtHaC729m2de2AVWpCSOxshvqmadQ1TsHdzQ1w3u7saNvAwpsvxXVsDKP//KM80jBJJbqZse+xnH3FL7Gzmgp4NIAK+S29RDNFKFLLBdfeTaymycvNKSZ7NFxF25Z3eOiWK9EqgzQGbhuej//bNq+gr6cN07QG7gDtZJm0x4EEw7s3vDpvd6ZTvTx402X0dm4hEIwUaXfGaRi/J/OvuQtphFFlaHf2R0UIAHK2ZMqladI05l99JyJ3+FRMX5xIrI5333qB3/366wSDEi9RrT8ReLOHW9Yvx3UyFL7FmsnT5+7W0ZI3HVIjDcVvbrualnXLirc77QyBUIwF1/6a6tom7OzQdsQb7VTOb0qubXjcYa/9j+Ssy24gm0lQjD3qbSobee2vD/DnR39EJNZ/SxCBwHVh8/plRRTAKIKhGM3TDhpUB+g8WitCEcmT9/8bK5Y9RbRou1OhlMt5X7qN5un7kU6Wp9c/EJX125JP7HI49GOf41Pn/Mcu2aPRqkZeeOIn/O35hbmpih9dYTXSlCR6+2htWVkg/he4Tobahsk0jJ+BPcgEuHx256Inb+bl5+4gVj2uONtWSNLJXk6/8Kfsf8iJJPsGOe94jFNxAoCcCPpcjj/tGo4++YvEe7cVZ/dpRShSzRP3fYO3X19EtOrD9mi+AVZ76xp6Ord4M8AGLIDJMGHyvkSiEdQgCmDyA0CWLn6Cpx/5z1wv1CLsTmmS6GvnhNO/yVEnzSfe65SsKdhopyIFAN4DmE4qTvvCD9l/7qkkto8s7R+ds0elNHj4ti/Rsn4loR3s0XwG6Ob3XiebTRRIgPNSNCbPOAQv6ti1vCNv3rHJmhWv8LtffZlAMEyhpruQn4HQzqEfW8Anz/52riNe5a38eSpYAAKtBco1OPfKm2meNodUsqeI5lBe5+ZMqo8HbrqY3q73CQTyZZUCrbwJkIULYBSmFWLy9IPZ1RIEnZt3vG3LehbecjlKOUjDKniKbOTmHe+1/zzOuvRnZDJ5u7MyHJ+dUbECgLwNqQiFazwXpG4CdiZZVO/8QDBG5/vrue+GL5BO9SClyHVgzrJ141sDN8ASXv+f6roJNE3c1Q7QXjF7OtnDwlsuJ97ThhWIoIuwO9OpPpom7c35V9+OkMGKsjv7o6IFAB/Yow3jpzH/mru3D44umD2qHMKxOt5b/XdefOoGgiGBNKBr23sFO0ALIbGdDE2T9iFWU7tLacZKKUIhwaI/3MDGNUuK7ohn2xnC0VoWXHcPVTWe3Vlpjs/O8O8AuTbpCYcZs+Zy9mU3YWdSuf9TOHs0FKlmxdKn6O3uIRiCze/9g3Syt3D879g0TzsI75ys2CQgjWEY9PXGWbH0KUKR6oIPPzm7U2vFeVfdycQpe1ek3dkf/l3IkZ+qePAxp/Kp8/6LZLyr4OYwP0sr0ddOT2crppnrAE2hDtA61wH6kF0qgMlXmfV0vp+rey6c5iCEJJ3q5XMX/ZRZB32MRLwy7c7+8AWwA9IwSPS6HH/qlRz7iauI92wryh4UUmIFwmTSsGXDPzDNgTakAtexiVQ1eh2gdzX/R3t1uoXSOOADu/OkM77NkSecnxsAUpl2Z3/4AvgIXj68y2cX/B8OPPwMkn0d/dqjQnrNrOoapzJuQjMd72+m/f11uRGoA3SAdjI0TphBTf3EXSqA8Sq1NHXjJlLfOBXHTvebtiBzb6Yj5l3MKWd905t0XwHZnbuKL4CPIgRaS1xHcs6XbmbqnoeRiHdimoEPdWoQQiKFQSYd5/DjLiJSZbB105ukEgUKYMgnwM0hENr1AhgvfcLi8OMv9YrthfHhN4gQmGaARF87e+0/j89d/BOymdIPABmr+HdlJ3j2qMYKRLngul8zvnkWPV2tudQHTwS2naK3ayvHfOJqDj3uC2TSsHnDclzHodBtFUIwdcYhgxq2KKVBKqE4fN58jvnk1fR2bcW2P9i0K9ehp6uViZP345wv3gLCQrmlb7Q7VvHfif0gpSSbUVTXNXPFt3/P//7+elb943mvoMYwaJq4N0eccBGHH38JdlZjZxQbVr9SsN2Icr3RoxN2owO0V0egOf3C65k4ZRavvHAvXe0bvTLIqgYOOfZcTjzjW0SrGslmfLtzIHwBDICU3hihcKSRMy/9CT2dXfR0bsY0A9Q3zSAUNkklVa4DRJzezs25/UL/B2C2k2HcuJnUj5uaK4AZ5MqsBXZGc/RJlzD3mC/Q2bYOx8lSU99MTX0d2TTYGe0//AXwBVAAIQWuq0nGNeFIHbHqOrQGx4ZkwvPTtQbTChIIxwZc/fMJcJOmHUg4GsyVHQ7SkhTefsK7BpOm5r0RAlwHknFv/q+QfthTCH95KAIhvDQH5WqyGYWd9QpivIfXS2oLRQNM2fMw7GyqX7dFCG+C5aw5nxyyYeveNWjsrCKbUd7cLyn9mL9ISicAIcrvSxBie7H8jgddQgicrObok64gEqsnm0l6Xn3uHgghMc0g8d5tzJh1LPsdfDKZ1FCGJztcV1ne8xJO8Bz6j9Tbiz3sbLrsvo+d4U2f1EyYvBfnfuk2TDNAvLcd287gOjbZbJKeri00T5vDuV+8GSHzdQIVcHMGicbTsmunvPOO3HyCoaZEewCJ62TJZpIVIQAglwmq2G/uyVz5/T+z+Nlb2bhmGdlMnFh1I/sceBJHn3IVoXAMO6tLOpq1PPAmz9jZRG64iCzJOOKSCCCf7ptKdOOlxeuKWOzyImiatDfnXPELEnEbJ5sgFKklGIZ0CuxMZRWd7w5SQirZh2Onc/uqoVdASb6J/Cyp3u6NyNIId9Qic7N3E3EXw7AIRWpRChJ9LtrV/sNfJFp73TXi3e/jZNNF5T4NhhKFQN4Rf2fbulwIVEkSILch9b5Er1BMDN7urGCkhM5t7+K6DoIxtQfwLMKO1jXeMXzFuq2iIkK/UqE1dLSuKek+siRPppe3HqS99R3SKTtn91XWW8Bn95BC4mShbcvbRdU7D/rnlOJDtVaYZpCu9g10bVuHYQ3cTtDH50Ns76/aRnvr6gHTy3eXksUm0jBIJ7rY/N5rubI/XwA+xZEfMN66aTnxntYB86t2lxIG517LwXUrF+WO/f1g2Kc4NCANWL/yBZRrl/TMpGSfnB/8vHH1y8R7ejEMfx/gUwxeikgqYbN25SJMK1yy+B9KKgCNaYXo2raW9975C4GQHpL5uz7ljVaKQBA2r19CW8sKr+fRWBQA5Br1ac1brz5KMV2YfXw0YBiCFUt+5x2AlThlpKSfrpRLIFTFu289y7bN7xEIDN0QOJ8yRGtMU9LV3s7bS39PIBRD6SEenPwRSn5CZZgWid5tvL74ntwURH8f4LNzlFYEw4K3Xn2E7o73MK1Qv9N1hoqSC0C53hT2ZX+9l8629zFN6b8FfHaCRhqSRG+CVxfdjhWIDstzMgw5ChrTDNHdsZElL95BMCzQyn8L+HwY5SrCEcHyxQ/wfstbJd/85hmWJB2lXULhGpYsuoNtW1qwgtIPhXx2QGNagp7ODhY/83MCoRi6xLF/nuHJUtMawwzQ172VRU/8F5a/GfbZAeUqgmHJX//0M9pb12BZ4WFbIIctTdMbCN3A8sX38/bSZwlHjd0aC+pTHiilCEUM1q1cwt+fvzk31b6IGWdDxDDnKWukYfL0wq+R6O3ObYj9UKhSyRe92NkMf3rwKyjXZrgfyWH9aVorrGCUbVvf4Y8Lv5Hrjem/BSoVrVzCEckzj3yXjWteIRiuHvbnYdgrVZTrEIk18vpf7+Glp28hVrWzcaM+5Y7rOkRrTF77y8P87dn/IVrVOCLPwYiUainlEorU8eeH/5UVS58jUmXmmsr6VAJubsLl+pWv8od7ryEQqkKNkCkyQrWKXu8gaVg8etsX2PjuUqK+CCoC5bqEIwZtLatYeOM5uK7tDSEZob3giBXrelVjAbLZBA/e8Hk2b3iTiB8OlTXKdQlFDLraN/DAL88m0bsNKxguOOGylIxotbpSLoFAhETfNu776elsXve6Fw75Iig7XNchHDNo27KSe35yKh1tawmGq4qabF9KRHVtw4j7kFIa2JkkVijGuVfdz75zTyLe6yCEUX79RSsMrTVaK6JVButW/Z2HbzyPeO+23MM/8gvdqBAAeCJw7AxaKz49/8ccfcqVpFPehsnvqTM2Ucr77sJReO0vD/CHe7+Kq7JYVmRYD7sGYtQIAPLtwxXpZA+HzbuUT83/MeFIDamEi/Bbfo8ZvIZg3gmvnU3xzCPf5W/P3kwgFPVanIyiDIBRJQDA66ImJMl4BxOnzuEzC37CzANOIJMBJ+sijQ+3JvcZTWiUqzAtg2AY1q1czB8f/Fc2rX2FSKwBtBp1J/+jTwA5pGGSTSfQaA477hKO++y3qW9qJp0E13EQ0t8fjBa8Fd/FME1CEejpbOevf/oxf3/+dpTrjJp4f2eMWgGAN4cXrUkluqhpmMpRJ1/NofOuoKqmxpuBZbsI8qOAfDEMLxqtNBqNaXorfry3j+Uv38fLf76R9tZ3CUfrENIYVSHPRxnVAsgjDRPHzpBJ9dE0aRZzP34xc446n/qmZpQL2QzbM0u9xrS+GEpB3tEBz7QIBMEwoKujlbde/S1LXriT1pYVBEJRrEB41K76OzImBADkhr55dmk2k6SmvplZB3+KAw47m6l7HUMoGkIrb3id4/ChpKoPBCH890QB9I7/3CFeF8LAMMGy8n37M2xe/worljzG20ufpKt9I4FgJFfJ5Y66WL8/xowA8gghEVLi2hky6TiGGaCpeRYz9j2O6bNOZOLUg6iub8bKDXZXCpQLWoHS+L25CiG8+yZl7m9vBh/ZLPR1t9K6aTnrV77A2rdfpG3zSmw7TTAUw7SCaKXGXKHTmBPAdoRACgOtFXY2hWOnkNIgWj2exgl70dR8AOMmzaS2YQaxmkmEo1VYgQiWFUX7Ktgp3rC/FLadIJ2M09e9la5t79Leupa2LSto37qaeO/7uI6DFQhhBSI563rsrPgfZewKYAc+mNyocZ0sjp3BdbNo7TXptawQZiCMaYawAsNXbjfWEELg2GkcO41tp3CyaW84hQBpBDCtIIYZ8IZV6LG32u+MshDAh/FcofxQDo23ccu/nsvhSysl+cUkH2rmd02anIdfZotHGU6Kz9tzH37QP/hCfQZC7/APrdyyDxbLUAD9ofN/+fhsp1KHd/n4AL4AfCocXwA+FY0vAJ+KxheAT0XjC8CnovEF4FPR+ALwqWh8AfhUNL4AfCoaXwA+FY0vAJ+KxheAT0XjC8CnovEF4FPR+ALwqWh8AfhUNL4AfCoaXwA+Fc3/Bw2afTIx4kyzAAAAAElFTkSuQmCC" alt="" width="34" height="34"><span>PocketIDE<sup>™</sup></span></a>
     <nav aria-label="Sections">
       <a href="#what">The app</a>
+      <a href="#features">Features</a>
       <a href="#ai">Your AI</a>
       <a href="#hybrid">Hybrid AI</a>
       <a href="#testers">Test it</a>
-      <a href="#bug">Report a bug</a>
+      <a href="#help">Help</a>
       <a href="#support">Support</a>
     </nav>
   </div>
@@ -239,7 +256,102 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="linux">
+  <section class="band" id="features">
+    <div class="wrap">
+      <p class="label">Every feature</p>
+      <h2 style="margin-top:0.6rem">Everything PocketIDE does, in one place.</h2>
+      <p class="lede" style="margin-top:1rem">The full list, grouped the way the app is. Anything still being tested is marked.</p>
+      <div class="groups">
+        <div class="group">
+          <h3>Write code</h3>
+          <ul>
+            <li><strong>Editor</strong> with tabs, syntax colours, a row of symbol keys, word wrap, find and replace. An advanced editor adds folding and multiple cursors.</li>
+            <li><strong>Search the project</strong>, and find a definition (a function, class or id) by name.</li>
+            <li><strong>AI suggestions while you type</strong>, and next-edit suggestions that propose the next change elsewhere in the file.</li>
+            <li><strong>Error checks</strong> from language servers for JavaScript, TypeScript and Python.</li>
+            <li><strong>Documents and media:</strong> open and change Word, Excel, PowerPoint, PDF, image and other files, with or without the AI.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Run and check</h3>
+          <ul>
+            <li><strong>Run button</strong> with targets, your own commands and checks, and a Problems list that jumps to the failing line.</li>
+            <li><strong>Live Preview</strong> of HTML, CSS and JavaScript, with a console and phone, tablet and desktop sizes.</li>
+            <li><strong>Terminal</strong>: Android's shell, or a full Alpine Linux with 35 one-tap tools.</li>
+            <li><strong>API tester</strong> to send requests to a server, and a <strong>database viewer</strong> for SQLite and Supabase.</li>
+            <li><strong>Remote machine</strong>: run builds and commands on your own server over SSH.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>The assistant</h3>
+          <ul>
+            <li><strong>Four modes:</strong> Ask (reads, never changes), Plan (you approve a step-by-step plan), Agent (edits and runs), and Suggest only (you apply each change).</li>
+            <li><strong>Checks its own work:</strong> runs the project's tests after an edit, checks each part of a big request, and can ask a second model to review.</li>
+            <li><strong>Stays in your hands:</strong> stop it, steer it mid-run, queue the next request, undo a whole turn, or restore any checkpoint.</li>
+            <li><strong>Web research</strong>, asking before it reads each site, and files saved from the web into the project.</li>
+            <li><strong>Slash commands</strong> such as /plan, /fix, /test, /review and /commit, plus project rules, skills and step-by-step procedures you write.</li>
+            <li><strong>Chats</strong> kept per project and searchable, voice input, and exports or summaries of any chat.</li>
+            <li><strong>Knows the app:</strong> ask it where a setting is and it answers from the app's own menus and Help.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Models and cost</h3>
+          <ul>
+            <li><strong>Hybrid AI:</strong> Gemini Nano on the phone first, cloud Gemini when needed. No account or key.</li>
+            <li><strong>Gemini Nano only</strong>, with nothing leaving the phone, or handing what it cannot do to a provider you pick.</li>
+            <li><strong>More than 25 cloud providers</strong>, local models through the built-in engine or Ollama, and your own computer as a model server.</li>
+            <li><strong>Fallbacks:</strong> when a provider runs out of credit, the next one with a key takes over.</li>
+            <li><strong>Several models together:</strong> a cheap draft model, a strong model for checks and an advisor, and agent profiles such as reviewer or debugger.</li>
+            <li><strong>Outside tools</strong> through MCP servers.</li>
+            <li><strong>Usage and cost</strong> per reply, by day and by model, with a spending limit per request and prompt caching to cut cost.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>GitHub and publishing</h3>
+          <ul>
+            <li><strong>GitHub sync</strong> with no git install: clone, pull, push, diffs and reverting single files.</li>
+            <li><strong>A repository page</strong> with Code, Issues, Pull requests, Board, History and Releases.</li>
+            <li><strong>Background work on GitHub:</strong> /cloud runs a task and returns a pull request, /nightly does it on a schedule, and /reviewbot reviews every pull request.</li>
+            <li><strong>Publish</strong> a web project to GitHub Pages or Cloudflare with /deploy, and see the live site's errors in the app.</li>
+            <li><strong>Share</strong> a read-only snapshot of a project with /share.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Coding agents <span class="tag">In testing</span></h3>
+          <p>Being tested in the developer's own builds. Not yet in the test version.</p>
+          <ul>
+            <li><strong>Claude Code, OpenCode, Codex CLI and Gemini CLI</strong> run in the app's Linux, each with its own sign-in. OpenCode has free models with no account.</li>
+            <li><strong>Hands off to:</strong> one menu picks where hard work goes when the model in use cannot do it, a coding agent or another provider.</li>
+            <li><strong>The assistant can call an agent</strong> for a hard step and check the result itself.</li>
+            <li><strong>Direct mode:</strong> chat straight to an agent, with no other model in between, or add a command-line agent of your own.</li>
+            <li><strong>Its work in the chat:</strong> the agent's thoughts, each file and command, and the cost of the run.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Projects and files</h3>
+          <ul>
+            <li><strong>Home</strong> lists every project and repository, one tap from the house button.</li>
+            <li><strong>Starter projects</strong>, including web apps that use the same hybrid AI.</li>
+            <li><strong>Any file in or out:</strong> add files from the phone, save any file or folder back, and import or export a project as a zip.</li>
+            <li><strong>Each project keeps</strong> its own chats, memory file and GitHub link.</li>
+            <li><strong>Sync chats and backups</strong> to your own Supabase project, if you want them on another phone.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>The app itself</h3>
+          <ul>
+            <li><strong>Dark and light themes</strong>, for the app and the editor.</li>
+            <li><strong>Screen reader support</strong>: it says what the assistant is doing while it works.</li>
+            <li><strong>Help and FAQ</strong> in the app, searchable, with free-key guides.</li>
+            <li><strong>Diagnostics</strong> that check everything, and a repair screen if the app itself goes wrong.</li>
+            <li><strong>Report a bug</strong> from the menu: it writes the email for you, and never adds keys, files or chats.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="linux">
     <div class="wrap try">
       <div>
         <p class="label">Set up once</p>
@@ -260,7 +372,9 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="screens">
+
+
+  <section class="band" id="screens">
     <div class="wrap">
       <p class="label">On the phone</p>
       <h2 style="margin-top:0.6rem">What it looks like.</h2>
@@ -280,19 +394,19 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="ai">
+  <section class="band tint" id="ai">
     <div class="wrap">
       <p class="label">Choose your AI</p>
       <h2 style="margin-top:0.6rem">Use the model you want. PocketIDE is not tied to one.</h2>
       <div class="three">
-        <div><h3>A cloud key, free or paid</h3><p>Works with OpenRouter, Groq, Cerebras, Mistral, Gemini, OpenAI, Anthropic and any OpenAI-style server. Step-by-step guides for the free keys are built in.</p></div>
-        <div><h3>A model on your own hardware</h3><p>Ollama or llama.cpp, on the phone or on a computer you own. Models running on the phone itself are slow on most phones.</p></div>
+        <div><h3>A cloud key, free or paid</h3><p>More than 25 providers, among them OpenRouter, Groq, Cerebras, Mistral, Gemini, OpenAI, Anthropic, DeepSeek, xAI and Kimi, plus any OpenAI-style server. Some free models need no key at all, and step-by-step guides for the free keys are built in.</p></div>
+        <div><h3>A model on your own hardware</h3><p>The built-in engine runs open models such as Qwen3.5 and Granite 4.2 inside the app, with nothing else to install. Ollama and llama.cpp work too, on the phone or on a computer you own. Phone-sized models are slow and much weaker than cloud ones.</p></div>
         <div><h3>Hybrid AI, with no key at all</h3><p>Gemini Nano answers on the phone and cloud Gemini takes over when it has to. No account, no key, and it works offline.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band tint" id="hybrid">
+  <section class="band" id="hybrid">
     <div class="wrap">
       <p class="label">Hybrid AI</p>
       <h2 style="margin-top:0.6rem">AI coding help without the three things it usually asks for.</h2>
@@ -307,7 +421,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="measured">
+  <section class="band tint" id="measured">
     <div class="wrap">
       <p class="label">Hybrid AI, measured on a Galaxy S24+</p>
       <h2 style="margin-top:0.6rem">Results from the benchmark built into the app.</h2>
@@ -330,7 +444,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band tint" id="how">
+  <section class="band" id="how">
     <div class="wrap">
       <p class="label">How Hybrid AI routes a request</p>
       <h2 style="margin-top:0.6rem">Three steps, the same every time.</h2>
@@ -342,7 +456,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
-  <section class="band" id="testers">
+  <section class="band tint" id="testers">
     <div class="wrap try">
       <div>
         <p class="label">Testers wanted</p>
@@ -363,6 +477,23 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
         <h2 style="margin-top:0.6rem">An independent developer.</h2>
         <p class="note">PocketIDE is designed, built and maintained by one person, in the open. The hybrid edition is an entry in the #BuildHybridAI 2026 hackathon. Questions, bug reports and partnership ideas are welcome.</p>
         <span class="contact">help@pocketide.app</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="help">
+    <div class="wrap">
+      <p class="label">Help</p>
+      <h2 style="margin-top:0.6rem">Common questions.</h2>
+      <p class="note">The app has its own Help and FAQ under ⋮ › Help &amp; FAQ, with a search box. You can also ask the assistant where a setting is.</p>
+      <div class="faq">
+        <details><summary>Do I need an account or an API key?</summary><p>No. Hybrid AI and Gemini Nano need neither, and some cloud models are free with no key. A key from a provider gives you stronger models; the app's Help has a step-by-step guide for each free key.</p></details>
+        <details><summary>Which phones run the AI on the phone itself?</summary><p>Gemini Nano needs Android AICore, found on recent Pixel and Galaxy S phones. On other phones Hybrid AI uses the cloud model, and the built-in engine runs open models on any phone with enough memory (8 GB or more works best), slowly.</p></details>
+        <details><summary>Is my code sent anywhere?</summary><p>Only to the AI you choose, and every reply says where it ran. With Private mode on, or with Gemini Nano only and no hand-off, nothing leaves the phone. The built-in engine and Ollama also run on the phone.</p></details>
+        <details><summary>How do I run Python, Node or Git?</summary><p>Tap Run, then Set up Linux, and choose Install the basics: about 150 MB and a few minutes on Wi-Fi. More tools are one tap each under ⋮ › Tools &amp; Linux.</p></details>
+        <details><summary>How do I put a project on GitHub?</summary><p>Make a fine-grained GitHub token that can read and write your repository's contents, then enter the repository, branch and token under Git › Setup. The app's Help walks through each step.</p></details>
+        <details><summary>The assistant stopped or the AI says "429" or "rate limit".</summary><p>That is the provider's free limit. Wait a minute, or switch provider from the model chip above the chat. The app can also move to the next provider with a key by itself, if you turn that on in Settings.</p></details>
+        <details><summary>How do I report a bug?</summary><p>Use the form below, or ⋮ › Report a bug in the app. Both write an email to help@pocketide.app that you read and send yourself.</p></details>
       </div>
     </div>
   </section>
