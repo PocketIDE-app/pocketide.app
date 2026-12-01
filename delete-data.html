@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Your Data</title>
+<meta name="description" content="How to delete the data the PocketIDE Android app keeps on your phone and the little it sends to PocketIDE, and what is kept and for how long.">
+<style>
+/* The app's own colours (Ui.kt), as on the home page: dark by default, with the app's light palette. One readable column. */
+:root {
+  --bg: #0E1013; --surface: #161A20; --card: #1E242C; --ink: #E6E9EE; --muted: #8B94A1; --accent: #7C93FF; --line: #2A313A;
+  --body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #F6F7F9; --surface: #FFFFFF; --card: #FFFFFF; --ink: #1F2328; --muted: #5F6B7A; --accent: #3451E0; --line: #D8DDE3; color-scheme: light } }
+:root[data-theme="light"] { --bg: #F6F7F9; --surface: #FFFFFF; --card: #FFFFFF; --ink: #1F2328; --muted: #5F6B7A; --accent: #3451E0; --line: #D8DDE3; color-scheme: light }
+:root[data-theme="dark"] { --bg: #0E1013; --surface: #161A20; --card: #1E242C; --ink: #E6E9EE; --muted: #8B94A1; --accent: #7C93FF; --line: #2A313A; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; margin: 0 }
+a { color: var(--accent); text-underline-offset: 3px }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) }
+header { border-bottom: 1px solid var(--line) }
+header .wrap { padding-block: 1.1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem }
+.brand { font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none }
+main { padding-block: 2.4rem 3rem }
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.15; margin: 0 0 0.4rem; text-wrap: balance }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.2rem 0 0.6rem }
+p, ul { margin: 0 0 0.9rem }
+ul { padding-left: 1.2rem }
+li { margin-bottom: 0.45rem }
+.meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.6rem }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.2rem 0 }
+.box p:last-child, .box ul:last-child { margin-bottom: 0 }
+strong { font-weight: 600 }
+.mail { font-family: var(--mono); user-select: all }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.86rem }
+footer .wrap { padding-block: 1.6rem 2.2rem }
+@media (max-width: 640px) { body { font-size: 16px } main { padding-block: 1.8rem 2.4rem } h2 { margin-top: 1.8rem } }
+table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 0.96rem }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line) }
+th { font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500 }
+ol { padding-left: 1.3rem; margin: 0 0 0.9rem } ol li { margin-bottom: 0.6rem }
+@media (max-width: 640px) { table, tbody, tr, td { display: block; width: auto } thead { display: none }
+  tr { border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 0.7rem; background: var(--card) }
+  td { border: 0; padding: 0.15rem 0 } td:first-child { font-weight: 600 } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">PocketIDE</a><a href="privacy.html">Privacy Policy</a></div></header>
+<main class="wrap">
+  <h1>Delete your PocketIDE data</h1>
+  <p class="meta">For the PocketIDE app on Android (Google Play). PocketIDE has no accounts, so there is no account to delete.</p>
+
+  <h2>How to delete it</h2>
+  <ol>
+    <li><strong>On your phone.</strong> Delete projects and chats in the app, or remove everything at once: Android Settings › Apps › PocketIDE › Storage › Clear storage. Uninstalling the app does the same. This removes your projects, chats, settings and the API keys and tokens you entered.</li>
+    <li><strong>What PocketIDE holds.</strong> Email <span class="mail">help@pocketide.app</span> with the subject "Delete my PocketIDE data". Say which phone you used and roughly when. We delete what we can match to you within 30 days and reply to confirm.</li>
+  </ol>
+
+  <h2>What is deleted, and what is kept</h2>
+  <table>
+    <thead><tr><th>Data</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>Projects, chats, settings, keys</td><td>Only on your phone. Deleted by step 1.</td></tr>
+      <tr><td>Hybrid AI usage records</td><td>An anonymous ID, where each Hybrid AI request ran, how long it took and the model. Recorded only once Hybrid AI's cloud step is on (not yet in the Google Play version). Deleted on request (step 2); deleted records leave Firebase's backups within 180 days.</td></tr>
+      <tr><td>Crash reports</td><td>Sent to Firebase Crashlytics when the app crashes: the error, app version, phone model, Android version and a random installation ID. They hold no name, files or chats. Kept for up to 90 days, then deleted automatically.</td></tr>
+      <tr><td>Your coding-agents purchase</td><td>Kept by Google Play on your Google account, so the unlock comes back when you reinstall. PocketIDE does not store it. Google's own tools manage your purchase history.</td></tr>
+      <tr><td>What you sent to other services</td><td>Messages sent to an AI provider, files pushed to GitHub, and data in your own Supabase project or other services are held by those services. Delete them there.</td></tr>
+    </tbody>
+  </table>
+  <p>More detail is in the <a href="privacy.html">Privacy Policy</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Daniel Joseph Ball. PocketIDE™ is an independent project and is not affiliated with Google, Anthropic or OpenAI.</div></footer>
+</body>
+</html>
