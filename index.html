@@ -85,7 +85,7 @@ figure { margin: 0; display: flex; flex-direction: column; align-items: center }
 .shots figcaption { text-align: left; margin-top: 0.6rem; font-size: 0.88rem }
 
 /* Real recordings: the ad beside two looping clips, then what was built. */
-.reel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; margin-top: 1.8rem; align-items: start }
+.reel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 760px; gap: 1.2rem; margin-top: 1.8rem; align-items: start }
 .reel figure, .built figure { align-items: stretch }
 .reel video, .built img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); background: var(--ph-bg) }
 .reel figcaption, .built figcaption { text-align: left; margin-top: 0.6rem; font-size: 0.88rem }
@@ -256,14 +256,14 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <h2 style="margin-top:0.6rem">From one sentence to an app you can tap.</h2>
       <p class="note">Real footage from PocketIDE's own test runs on a Galaxy S24+ and a Pixel 9a, trimmed, with the phone's status bar cropped out. In most of these runs the AI is Gemma 4, downloaded to the phone, handing harder steps to OpenCode.</p>
       <div class="reel">
-        <figure><video src="media/pocketide-ad.mp4" poster="media/ad-poster.jpg" controls playsinline preload="none" width="540" height="960" aria-label="A 35-second PocketIDE video: asking for an app, the plan, trying the result in Preview, apps built in PocketIDE, the benchmark result and an honest answer."></video><figcaption>PocketIDE in 35 seconds</figcaption></figure>
+        <figure><video src="media/pocketide-ad.mp4" poster="media/ad-poster.jpg" controls playsinline preload="none" width="540" height="960" aria-label="A 34-second PocketIDE video: asking for an app, a plan, a café website in Preview, a journal, notes and a habit tracker built in PocketIDE, the benchmark result and an honest answer."></video><figcaption>PocketIDE in 34 seconds</figcaption></figure>
         <figure><video src="media/clip-working.mp4" poster="media/clip-working.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="990" aria-label="The AI tab while Gemma 4 on the phone writes a recipe box app, step after step."></video><figcaption>Gemma 4 on the phone writing a recipe box (8× speed)</figcaption></figure>
-        <figure><video src="media/clip-todo.mp4" poster="media/clip-todo.jpg" autoplay muted loop playsinline preload="metadata" width="540" height="990" aria-label="A to-do list app just built by PocketIDE, open in Preview, with a task being typed in."></video><figcaption>Trying a to-do app it just built, in Preview</figcaption></figure>
       </div>
       <div class="built">
         <figure><img src="shots/built-journal.jpg" width="540" height="990" loading="lazy" alt="A journal app with mood filters, tags and three entries, running in Preview."><figcaption>A journal with moods and tags</figcaption></figure>
         <figure><img src="shots/built-notes.jpg" width="540" height="990" loading="lazy" alt="A Markdown notes app with a notes list, an editor, tags and a Save button, running in Preview."><figcaption>Markdown notes</figcaption></figure>
-        <figure><img src="shots/built-todo.jpg" width="540" height="1104" loading="lazy" alt="A dark to-do list app with a task box, Add task button and All, Active and Completed filters, running in Preview."><figcaption>A to-do list with filters, saved on the phone</figcaption></figure>
+        <figure><img src="shots/built-habit.jpg" width="540" height="990" loading="lazy" alt="A habit tracker with a box to add a habit and a chart of the last four weeks, running in Preview."><figcaption>A habit tracker with a four-week chart</figcaption></figure>
+        <figure><img src="shots/built-cafe.jpg" width="540" height="990" loading="lazy" alt="A cafe website with a hero section, See our menu and Find us buttons, and the start of the menu."><figcaption>A café website</figcaption></figure>
         <figure><img src="shots/benchmark.jpg" width="540" height="1056" loading="lazy" alt="The benchmark result: Gemini Nano with OpenCode passed 56 of 57 coding tasks, one change across HTML and JavaScript failed."><figcaption>PocketIDE's own benchmark: 56 of 57 tasks passed</figcaption></figure>
         <figure><img src="shots/plan.jpg" width="540" height="640" loading="lazy" alt="Plan mode: a seven-step plan for a to-do list app with local storage, working on step 1."><figcaption>Plan mode: a plan first, then one step at a time</figcaption></figure>
         <figure><img src="shots/honest.jpg" width="540" height="574" loading="lazy" alt="Asked to create an image of a yellow cat, PocketIDE says none of its models can make pictures and offers to draw an SVG instead."><figcaption>Honest about what it cannot do</figcaption></figure>
