@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "lines": [
+    {
+      "id": "testers",
+      "kind": "house",
+      "text": "The Android app is looking for testers before its Google Play release.",
+      "link": "https://pocketide.app/#testers",
+      "until": "2027-03-31"
+    }
+  ]
+}

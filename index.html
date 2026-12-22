@@ -201,6 +201,19 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
 .faq details p { color: var(--muted); margin-top: 0.6rem }
 @media (max-width: 800px) { .groups { grid-template-columns: minmax(0, 1fr) } }
 @media (max-width: 640px) { .groups { gap: 0.8rem; margin-top: 1.5rem } .group { padding: 1rem 1.1rem } .group ul { font-size: 0.94rem } }
+/* Ad places (2026-12-22): two calm banners, each labelled, below the first screen, never over the page, never moving.
+   A place is not in the page at all until an ad network id is set (see the script at the end), and it goes away again
+   when no ad comes back. The sizes are fixed so nothing jumps when an ad arrives: 320x100 on phones, 728x90 on wide screens. */
+.adplace { padding-block: 1.1rem 1.3rem; border-block: 1px solid var(--line); background: var(--bg) }
+.adplace[hidden] { display: none }
+.adplace .wrap { display: flex; flex-direction: column; align-items: center; gap: 0.45rem }
+.adlabel { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.pk_ad { display: block; width: 320px; height: 100px; max-width: 100% }
+@media (min-width: 800px) { .pk_ad { width: 728px; height: 90px } }
+ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
+.sponsor { margin-top: 1.4rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); max-width: 46em; font-size: 0.97rem }
+.sponsor[hidden] { display: none }
+.sponsor .adlabel { display: block; margin-bottom: 0.3rem }
 </style>
 </head>
 <body>
@@ -294,16 +307,19 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     <div class="wrap">
       <p class="label">Every feature</p>
       <h2 style="margin-top:0.6rem">Everything PocketIDE does, in one place.</h2>
-      <p class="lede" style="margin-top:1rem">The full list, grouped the way the app is. Anything still being tested is marked.</p>
+      <p class="lede" style="margin-top:1rem">The full list, grouped the way the app is. Anything still being tested is marked, and so is anything that arrives with the next update.</p>
+      <p class="note">Features and pricing are subject to change.</p>
       <div class="groups">
         <div class="group">
           <h3>Write code</h3>
           <ul>
             <li><strong>Editor</strong> with tabs, syntax colours, a row of symbol keys, word wrap, find and replace. An advanced editor adds folding and multiple cursors.</li>
-            <li><strong>Search the project</strong>, and find a definition (a function, class or id) by name.</li>
+            <li><strong>Search the project</strong>, open a file by part of its name (typos are fine), and find a definition (a function, class or id).</li>
             <li><strong>AI suggestions while you type</strong>, and next-edit suggestions that propose the next change elsewhere in the file.</li>
             <li><strong>Error checks</strong> from language servers for JavaScript, TypeScript and Python.</li>
-            <li><strong>Documents and media:</strong> open and change Word, Excel, PowerPoint, PDF, image and other files, with or without the AI.</li>
+            <li><strong>Format and compare:</strong> format a file (Prettier, Ruff or Black, gofmt, rustfmt and others), format on save, compare two files, or open two side by side.</li>
+            <li><strong>Jupyter notebooks</strong> open as cells and run with the phone's Python. No Jupyter install is needed.</li>
+            <li><strong>Documents and media:</strong> open and change Word, Excel, PowerPoint, PDF, image and other files, with or without the AI. Play a project's videos and save a part as a new file.</li>
           </ul>
         </div>
         <div class="group">
@@ -311,7 +327,11 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
           <ul>
             <li><strong>Run button</strong> with targets, your own commands and checks, and a Problems list that jumps to the failing line.</li>
             <li><strong>Live Preview</strong> of HTML, CSS and JavaScript, with a console and phone, tablet and desktop sizes.</li>
-            <li><strong>Terminal</strong>: Android's shell, or a full Linux, Alpine or Ubuntu, with 35 one-tap tools.</li>
+            <li><strong>Terminal</strong>: Android's shell, or a full Linux, Alpine or Ubuntu, with 83 one-tap tools. Python, Node.js, Git and OpenCode install free with one tap; the rest are a one-time unlock, or free if you type the install yourself.</li>
+            <li><strong>Many languages:</strong> Python, JavaScript and TypeScript, C and C++, Go, Rust, Java, Kotlin, PHP, Ruby, Lua and Perl, and more than 25 others to install, from C# and Swift to Haskell and COBOL.</li>
+            <li><strong>Tests:</strong> finds your test setup (Jest, Vitest, pytest, Gradle, go, cargo and more), runs it, lists each result, and sends the failures to the assistant to fix.</li>
+            <li><strong>Debugger</strong> for Python and Node: breakpoints, stepping, the call stack and values.</li>
+            <li><strong>Android apps, built on the phone:</strong> a native app in Java or Kotlin is built here into an APK you can install, once the Android SDK tool is installed.</li>
             <li><strong>API tester</strong> to send requests to a server, and a <strong>database viewer</strong> for SQLite and Supabase.</li>
             <li><strong>Remote machine</strong>: run builds and commands on your own server over SSH.</li>
           </ul>
@@ -320,23 +340,30 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
           <h3>The assistant</h3>
           <ul>
             <li><strong>Four modes:</strong> Ask (reads, never changes), Plan (you approve a step-by-step plan), Agent (edits and runs), and Suggest only (you apply each change).</li>
-            <li><strong>Checks its own work:</strong> runs the project's tests after an edit, checks each part of a big request, and can ask a second model to review.</li>
+            <li><strong>Checks its own work:</strong> runs the project's tests after an edit, checks each part of a big request, and can ask a second model you pick to review.</li>
             <li><strong>Stays in your hands:</strong> stop it, steer it mid-run, queue the next request, undo a whole turn, or restore any checkpoint.</li>
             <li><strong>Web research</strong>, asking before it reads each site, and files saved from the web into the project.</li>
+            <li><strong>A browser in the chat:</strong> the assistant opens a page in a real browser that you watch, searches and taps through it, and asks before anything that buys, sends or signs up. It never fills in a password; you can take over the page yourself. <span class="tag">Next update</span></li>
+            <li><strong>Just chat:</strong> a chat with no project, for questions and ideas. Ask it to make something and it offers to build it as a project.</li>
             <li><strong>Slash commands</strong> such as /plan, /fix, /test, /review and /commit, plus project rules, skills and step-by-step procedures you write.</li>
-            <li><strong>Chats</strong> kept per project and searchable, voice input, and exports or summaries of any chat.</li>
+            <li><strong>Chats</strong> kept per project and searchable, with exports or summaries of any chat.</li>
+            <li><strong>Formatted replies:</strong> tables, coloured code, formulas and pictures, shown in the chat.</li>
+            <li><strong>Pictures and videos:</strong> ask for a drawing or a short animation, or pick a free, openly licensed one from the web. It plays in the chat and is saved in the project with its credit.</li>
+            <li><strong>Voice:</strong> dictate a request, or hold the microphone for a spoken conversation that reads each reply aloud.</li>
             <li><strong>Knows the app:</strong> ask it where a setting is and it answers from the app's own menus and Help.</li>
           </ul>
         </div>
         <div class="group">
           <h3>Models and cost</h3>
           <ul>
-            <li><strong>Hybrid AI:</strong> Gemini Nano on the phone first, cloud Gemini when needed. No account or key.</li>
+            <li><strong>Hybrid AI:</strong> Gemini Nano on the phone first, cloud Gemini when needed. In the Google Play version the cloud step uses your own free Gemini key.</li>
             <li><strong>Gemini Nano only</strong>, with nothing leaving the phone, or handing what it cannot do to a provider you pick. On phones that offer them, choose AICore's Gemma 4 preview models: Fast (E2B) or Full (E4B).</li>
-            <li><strong>More than 25 cloud providers</strong>, local models through the built-in engine or Ollama, and your own computer as a model server.</li>
+            <li><strong>More than 25 cloud providers</strong>, and local models through the built-in engine or Ollama. Gemma 4 E2B is a free download; the other ready-made on-phone models come with PocketIDE Pro.</li>
+            <li><strong>Link a PC or a second phone:</strong> use the bigger models on your computer, or another phone's model, from this phone. <span class="tag">Pro</span> <span class="tag">Experimental</span></li>
             <li><strong>Fallbacks:</strong> when a provider runs out of credit, the next one with a key takes over.</li>
             <li><strong>Several models together:</strong> a cheap draft model, a strong model for checks and an advisor, and agent profiles such as reviewer or debugger.</li>
             <li><strong>Outside tools</strong> through MCP servers.</li>
+            <li><strong>A step picker:</strong> a tiny on-phone model chooses each step, so a small model only has to write the code and the reply. <span class="tag">Experimental</span></li>
             <li><strong>Usage and cost</strong> per reply, by day and by model, with a spending limit per request and prompt caching to cut cost.</li>
           </ul>
         </div>
@@ -346,15 +373,16 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
             <li><strong>GitHub sync</strong> with no git install: clone, pull, push, diffs and reverting single files.</li>
             <li><strong>A repository page</strong> with Code, Issues, Pull requests, Board, History and Releases.</li>
             <li><strong>Background work on GitHub:</strong> /cloud runs a task and returns a pull request, /nightly does it on a schedule, and /reviewbot reviews every pull request.</li>
-            <li><strong>Publish</strong> a web project to GitHub Pages or Cloudflare with /deploy, and see the live site's errors in the app.</li>
+            <li><strong>Publish</strong> a web project to GitHub Pages, Cloudflare, Vercel, Netlify or Firebase with /deploy, and see the live site's errors in the app.</li>
+            <li><strong>Export as…</strong> a single HTML file, an installable web app, a game zip for itch.io, a Chrome extension, a PDF, an ebook, an app icon set, a Google Play bundle, a GIF or video of the Preview, a one-file Python app, or an installable Android app (APK) of a web project, built on the phone. Three exports are free, then a one-time unlock. Saving the project as a zip is always free.</li>
             <li><strong>Share</strong> a read-only snapshot of a project with /share.</li>
           </ul>
         </div>
         <div class="group">
           <h3>Coding agents <span class="tag">One-time unlock</span></h3>
-          <p>A one-time purchase in the Google Play version. Each agent uses its own sign-in: PocketIDE does not pay for or resell their use.</p>
+          <p>In the Google Play version, OpenCode is free up to a daily limit. The other agents, and OpenCode with no limit, are a one-time purchase. Each agent uses its own sign-in: PocketIDE does not pay for or resell their use, and whether an agent works is up to its provider.</p>
           <ul>
-            <li><strong>Claude Code, OpenCode, Codex CLI and Gemini CLI</strong> run in the app's Linux, each with its own sign-in. OpenCode has free models with no account.</li>
+            <li><strong>Claude Code, OpenCode, Codex CLI, Gemini CLI, Kilo CLI, Kiro CLI and GitHub Copilot CLI</strong> run in the app's Linux, each with its own sign-in. OpenCode and Kilo CLI have free models with no account.</li>
             <li><strong>Hands off to:</strong> one menu picks where hard work goes when the model in use cannot do it, a coding agent or another provider.</li>
             <li><strong>The assistant can call an agent</strong> for a hard step and check the result itself.</li>
             <li><strong>Direct mode:</strong> chat straight to an agent, with no other model in between, or add a command-line agent of your own.</li>
@@ -364,10 +392,12 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
         <div class="group">
           <h3>Projects and files</h3>
           <ul>
-            <li><strong>Home</strong> lists every project and repository, one tap from the house button.</li>
-            <li><strong>Starter projects</strong>, including web apps that use the same hybrid AI.</li>
+            <li><strong>Home</strong> asks what you want to make, takes you back to your last project, and lists every project and repository.</li>
+            <li><strong>Starter projects</strong>, including web apps that use the same hybrid AI. Eight more, such as React, an Android app, Rust and C, come with Pro.</li>
             <li><strong>Any file in or out:</strong> add files from the phone, save any file or folder back, and import or export a project as a zip.</li>
             <li><strong>Each project keeps</strong> its own chats, memory file and GitHub link.</li>
+            <li><strong>Backup and restore:</strong> every project and chat in one zip, in a folder you pick (Google Drive works), by a tap or once a day. Keys and secrets are never in it.</li>
+            <li><strong>Live session:</strong> people on the same Wi-Fi edit a project together. One phone hosts and shows an address and a PIN.</li>
             <li><strong>Sync chats and backups</strong> to your own Supabase project, if you want them on another phone.</li>
           </ul>
         </div>
@@ -375,10 +405,17 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
           <h3>The app itself</h3>
           <ul>
             <li><strong>Dark and light themes</strong>, for the app and the editor.</li>
+            <li><strong>A desktop layout</strong> on Samsung DeX and Chromebooks: three panes side by side, with keyboard shortcuts. <span class="tag">Pro</span> <span class="tag">Experimental</span></li>
+            <li><strong>Foldables:</strong> two panes that meet at the hinge, and a status card for the home screen.</li>
+            <li><strong>Settings you can search</strong>, and one ☰ menu for everything else.</li>
+            <li><strong>Other languages:</strong> show the app in your language, translated on the phone.</li>
             <li><strong>Screen reader support</strong>: it says what the assistant is doing while it works.</li>
-            <li><strong>Help and FAQ</strong> in the app, searchable, with free-key guides.</li>
+            <li><strong>Add-ons:</strong> install tools, instructions and themes from a zip or a GitHub repository, or write your own. Installed add-ons become part of Pro with the next update.</li>
+            <li><strong>A Store</strong> that lists every unlock in one place, with its price, before you buy anything.</li>
+            <li><strong>Help and FAQ</strong> in the app, searchable, with free-key guides and a tour of the main controls.</li>
             <li><strong>Diagnostics</strong> that check everything, and a repair screen if the app itself goes wrong.</li>
             <li><strong>Report a bug</strong> from the menu: it writes the email for you, and never adds keys, files or chats.</li>
+            <li><strong>No ads</strong> in the Android app.</li>
           </ul>
         </div>
       </div>
@@ -394,13 +431,14 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
         <ol>
           <li><strong>Tap Run, then Set up Linux.</strong> Alpine is the default; to use Ubuntu, pick it under Tools &amp; Linux › Base first.</li>
           <li><strong>Choose "Install the basics"</strong> for Python, Node and Git: about 150 MB and a few minutes on Wi-Fi.</li>
-          <li><strong>Add more when you need it.</strong> Each tool is one tap, or take all 35 at once (about 2.7 GB).</li>
+          <li><strong>Add more when you need it.</strong> Each tool is one tap under ☰ › Tools › Tools &amp; Linux, or take them all at once. Past the basics, one-tap installs are a one-time unlock; typing the install in the terminal is always free.</li>
         </ol>
       </div>
       <div>
         <p class="label">What you can install</p>
-        <h2 style="margin-top:0.6rem">35 tools, one tap each.</h2>
-        <p class="note">Python 3, Node.js and npm, Git, C and C++, Go, Rust, Java 21, PHP, Ruby, TypeScript, SQLite, the GitHub and Firebase command-line tools, FFmpeg, ImageMagick, Pandoc, PDF and Office file tools, language servers for JavaScript and Python, local AI servers (Ollama, llama.cpp) and other coding agents.</p>
+        <h2 style="margin-top:0.6rem">83 tools, one tap each.</h2>
+        <p class="note">Python 3, Node.js and npm, Git, C and C++, Go, Rust, Java 21, Kotlin, PHP, Ruby, Lua, Perl, TypeScript, SQLite, the GitHub, Firebase, AWS and Kaggle command-line tools, FFmpeg, ImageMagick, Pandoc, PDF and Office file tools, language servers for JavaScript and Python, local AI servers (Ollama, llama.cpp) and other coding agents.</p>
+        <p class="note">Also 28 more language tools (C# and F#, Swift, Dart, Zig, Haskell, Elixir, Scala, R, Julia and others), PostgreSQL, MariaDB and Redis, the gdb debugger, SSH, the Vercel, Netlify and Cloudflare command-line tools, the Android SDK and NDK for native apps, and VS Code in the browser (Ubuntu only). A language is offered only on a base where it was installed and run.</p>
         <p class="note">Choose Alpine Linux (small and quick) or Ubuntu 24.04 (apt and Ubuntu's packages). Either runs without root, and nothing is changed on your phone outside the app. Ollama and llama.cpp need the Alpine base.</p>
       </div>
     </div>
@@ -428,6 +466,8 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     </div>
   </section>
 
+  <aside class="adplace" id="ad-mid" data-slot="" aria-label="Advertisement" hidden><div class="wrap"><span class="adlabel">Advertisement</span></div></aside>
+
   <section class="band tint" id="ai">
     <div class="wrap">
       <p class="label">Choose your AI</p>
@@ -435,7 +475,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <div class="three">
         <div><h3>A cloud key, free or paid</h3><p>More than 25 providers, among them OpenRouter, Groq, Cerebras, Mistral, Gemini, OpenAI, Anthropic, DeepSeek, xAI and Kimi, plus any OpenAI-style server. Some free models need no key at all, and step-by-step guides for the free keys are built in.</p></div>
         <div><h3>A model on your own hardware</h3><p>Phones with Android AICore have Google's on-device model built in: Gemini Nano, and where AICore offers them, the newer Gemma 4 preview models (E2B for speed, E4B for stronger answers). On any phone, the built-in engine runs open models such as Qwen3.5 and Granite 4.2 with nothing else to install, and Ollama or llama.cpp work on the phone or on a computer you own. Phone-sized models are slower and weaker than cloud ones.</p></div>
-        <div><h3>Hybrid AI, with no key at all</h3><p>Gemini Nano answers on the phone and cloud Gemini takes over when it has to. No account, no key, and it works offline.</p></div>
+        <div><h3>Hybrid AI, phone first</h3><p>Gemini Nano answers on the phone with no account or key, and it works offline. Cloud Gemini takes over when it has to; in the Google Play version that step uses your own free Gemini key.</p></div>
       </div>
     </div>
   </section>
@@ -444,13 +484,13 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     <div class="wrap">
       <p class="label">Hybrid AI</p>
       <h2 style="margin-top:0.6rem">AI coding help without the three things it usually asks for.</h2>
-      <p class="lede" style="margin-top:1rem">A subscription or an API key. A steady connection. Sending your code to someone's server. PocketIDE's Hybrid AI mode asks for none of them.</p>
+      <p class="lede" style="margin-top:1rem">A subscription or an API key. A steady connection. Sending your code to someone's server. PocketIDE's Hybrid AI mode asks for none of them while the phone's own model can do the job.</p>
       <div class="three">
         <div><h3>Phone first, cloud when it matters</h3><p>Chat, agent steps and quick fixes in the editor go to Gemini Nano on the phone. A request that needs the web, is too long, or fails twice is passed to cloud Gemini, and the app tells you why.</p></div>
         <div><h3>Every reply says where it ran</h3><p>Each answer is labelled "on this phone" or "in the cloud", with the time it took. Private mode never sends anything off the device. In airplane mode, the phone still answers.</p></div>
         <div><h3>Tests decide, not the model</h3><p>For a bug, the app runs the failing test, the phone model rewrites the function several times, and the first rewrite that passes is kept. A broken edit is put back.</p></div>
         <div><h3>Your apps get it too</h3><p>A starter project builds web apps that use the same hybrid AI. In PocketIDE's Preview, those pages are answered by the model on the phone with no setup.</p></div>
-        <div><h3>Works on other phones</h3><p>On-device answers need a phone with Android AICore, such as recent Pixel and Galaxy S models. Every other phone uses the cloud model automatically, and the app says so.</p></div>
+        <div><h3>Works on other phones</h3><p>On-device answers need a phone with Android AICore, such as recent Pixel and Galaxy S models. On every other phone the cloud model answers, and the app says so; in the Google Play version that needs your own free Gemini key.</p></div>
       </div>
     </div>
   </section>
@@ -485,7 +525,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <ol class="route">
         <li><h3>The app checks the request</h3><p>Does it need the web? Is it too long for the phone? Have two steps already failed?</p></li>
         <li><h3>If not, the phone answers</h3><p>Gemini Nano gives one action at a time. PocketIDE runs it as a real tool call and verifies the result.</p></li>
-        <li><h3>If so, the cloud takes over</h3><p>The phone model says why it is passing the request on, and cloud Gemini finishes it through Firebase AI Logic.</p></li>
+        <li><h3>If so, the cloud takes over</h3><p>The phone model says why it is passing the request on, and cloud Gemini finishes it. In the Google Play version that step uses your own free Gemini key.</p></li>
       </ol>
     </div>
   </section>
@@ -501,7 +541,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
           <li><strong>What you do:</strong> install the test version from Google Play, keep it installed for 14 days, and use it a few times.</li>
           <li><strong>What helps most:</strong> telling us what broke or confused you.</li>
         </ol>
-        <p class="note">In the test version, Gemini Nano answers on the phone. Hybrid AI's cloud step arrives in an update after the hackathon judging ends on December 16.</p>
+        <p class="note">In the test version, Gemini Nano answers on the phone, and Hybrid AI's cloud step uses your own free Gemini key. The app shows how to get one.</p>
         <div class="cta" style="margin-top:1.4rem">
           <a class="btn" href="mailto:help@pocketide.app?subject=PocketIDE%20tester&amp;body=I%20would%20like%20to%20test%20PocketIDE.%0A%0AGoogle%20account%20email%20(the%20one%20on%20my%20phone's%20Play%20Store)%3A%20%0APhone%20model%3A%20%0A">Apply to be a tester</a>
         </div>
@@ -510,7 +550,7 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <div>
         <p class="label">Who makes it</p>
         <h2 style="margin-top:0.6rem">An independent developer.</h2>
-        <p class="note">PocketIDE is designed, built and maintained by one person, in the open. The hybrid edition is an entry in the #BuildHybridAI 2026 hackathon. Questions, bug reports and partnership ideas are welcome.</p>
+        <p class="note">PocketIDE is designed, built and maintained by one person. Questions, bug reports, sponsorship and partnership ideas are welcome.</p>
         <span class="contact">help@pocketide.app</span>
       </div>
     </div>
@@ -520,15 +560,17 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
     <div class="wrap">
       <p class="label">Help</p>
       <h2 style="margin-top:0.6rem">Common questions.</h2>
-      <p class="note">The app has its own Help and FAQ under ⋮ › Help &amp; FAQ, with a search box. You can also ask the assistant where a setting is.</p>
+      <p class="note">The app has its own Help and FAQ under ☰ › App › Help &amp; FAQ, with a search box. You can also ask the assistant where a setting is.</p>
       <div class="faq">
-        <details><summary>Do I need an account or an API key?</summary><p>No. Hybrid AI and Gemini Nano need neither, and some cloud models are free with no key. A key from a provider gives you stronger models; the app's Help has a step-by-step guide for each free key.</p></details>
-        <details><summary>Which phones run the AI on the phone itself?</summary><p>Gemini Nano needs Android AICore, found on recent Pixel and Galaxy S phones. Where AICore offers its Gemma 4 preview models, PocketIDE can use those too. On other phones Hybrid AI uses the cloud model, and the built-in engine runs open models on any phone with enough memory (8 GB or more works best), slowly.</p></details>
+        <details><summary>Do I need an account or an API key?</summary><p>No. Gemini Nano on the phone needs neither, and some cloud models are free with no key. In the Google Play version, Hybrid AI's cloud step uses a free Gemini key of your own. A key from a provider gives you stronger models; the app's Help has a step-by-step guide for each free key.</p></details>
+        <details><summary>What is free, and what is paid?</summary><p>The editor, Preview, terminal, GitHub sync, Gemini Nano, and the assistant with your own keys are free. In the Google Play version, PocketIDE Pro is a one-time purchase, not a subscription. It unlocks every coding agent, every one-tap install, every export format, more starter projects and more on-phone models, plus the experimental features: linking a PC or a second phone, and the desktop layout. Smaller one-time packs unlock only the agents, only the installs or only the exports. The Store in the app (the cart on Home) lists each unlock with its price in your currency before you buy. Features and pricing are subject to change.</p></details>
+        <details><summary>Does PocketIDE show ads?</summary><p>The Android app shows no ads. This website has two labelled places for an ad, lower on the page; they stay empty when there is none.</p></details>
+        <details><summary>Which phones run the AI on the phone itself?</summary><p>Gemini Nano needs Android AICore, found on recent Pixel and Galaxy S phones. Where AICore offers its Gemma 4 preview models, PocketIDE can use those too. On other phones Hybrid AI uses the cloud model (in the Google Play version, with your own free Gemini key), and the built-in engine runs open models on any phone with enough memory (8 GB or more works best), slowly.</p></details>
         <details><summary>Is my code sent anywhere?</summary><p>Only to the AI you choose, and every reply says where it ran. With Private mode on, or with Gemini Nano only and no hand-off, nothing leaves the phone. The built-in engine and Ollama also run on the phone.</p></details>
-        <details><summary>How do I run Python, Node or Git?</summary><p>Tap Run, then Set up Linux, and choose Install the basics: about 150 MB and a few minutes on Wi-Fi. More tools are one tap each under ⋮ › Tools &amp; Linux.</p></details>
+        <details><summary>How do I run Python, Node or Git?</summary><p>Tap Run, then Set up Linux, and choose Install the basics: about 150 MB and a few minutes on Wi-Fi. More tools are one tap each under ☰ › Tools › Tools &amp; Linux.</p></details>
         <details><summary>How do I put a project on GitHub?</summary><p>Make a fine-grained GitHub token that can read and write your repository's contents, then enter the repository, branch and token under Git › Setup. The app's Help walks through each step.</p></details>
         <details><summary>The assistant stopped or the AI says "429" or "rate limit".</summary><p>That is the provider's free limit. Wait a minute, or switch provider from the model chip above the chat. The app can also move to the next provider with a key by itself, if you turn that on in Settings.</p></details>
-        <details><summary>How do I report a bug?</summary><p>Use the form below, or ⋮ › Report a bug in the app. Both write an email to help@pocketide.app that you read and send yourself.</p></details>
+        <details><summary>How do I report a bug?</summary><p>Use the form below, or ☰ › App › Report a bug in the app. Both write an email to help@pocketide.app that you read and send yourself.</p></details>
       </div>
     </div>
   </section>
@@ -552,27 +594,30 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
             <input id="bug-phone" name="phone" type="text" placeholder="Galaxy S24+, Android 16">
           </label>
           <label for="bug-version">PocketIDE version <span>(optional)</span>
-            <input id="bug-version" name="version" type="text" placeholder="1.5.231">
+            <input id="bug-version" name="version" type="text" placeholder="1.5.491">
           </label>
         </div>
         <p class="err" id="bug-err" role="alert" hidden>Say what went wrong in a sentence or two first.</p>
         <button class="btn" type="submit">Write the email</button>
       </form>
-      <p class="note">If the button does not open an email, write to <span style="user-select:all;color:var(--ink)">help@pocketide.app</span> with the same details. A screenshot helps: attach it to the email. The version is at the bottom of the app's ⋮ menu. Please leave API keys and passwords out.</p>
+      <p class="note">If the button does not open an email, write to <span style="user-select:all;color:var(--ink)">help@pocketide.app</span> with the same details. A screenshot helps: attach it to the email. The version is at the bottom of the app's ☰ menu. Please leave API keys and passwords out.</p>
     </div>
   </section>
 
   <section class="band" id="support">
     <div class="wrap">
       <p class="label">Support</p>
-      <h2 style="margin-top:0.6rem">PocketIDE is free. You can help keep it that way.</h2>
+      <h2 style="margin-top:0.6rem">PocketIDE is free to use. You can help keep it that way.</h2>
       <p class="lede" style="margin-top:1rem">It is built by one person with no outside funding. A donation of any size pays for testing phones, cloud quota and the time to keep improving it.</p>
       <div class="cta" style="margin-top:1.6rem">
         <a class="btn" href="https://github.com/sponsors/dbal2969-ai">Sponsor on GitHub</a>
       </div>
-      <p class="note">Grants, partnerships and device donations: write to <span style="user-select:all;color:var(--ink)">help@pocketide.app</span>.</p>
+      <p class="note">Grants, partnerships, sponsoring and device donations: write to <span style="user-select:all;color:var(--ink)">help@pocketide.app</span>.</p>
+      <p class="sponsor" id="sponsor" hidden><span class="adlabel" id="sponsor-label">Sponsored</span><a id="sponsor-link" rel="sponsored noopener" target="_blank"></a></p>
     </div>
   </section>
+
+  <aside class="adplace" id="ad-end" data-slot="" aria-label="Advertisement" hidden><div class="wrap"><span class="adlabel">Advertisement</span></div></aside>
 </main>
 
 <footer>
@@ -584,11 +629,69 @@ footer .wrap { padding-block: 2rem 2.6rem; color: var(--muted); font-size: 0.86r
       <a href="https://youtube.com/@pocketide">YouTube</a>
       <a href="https://discord.gg/bDxuMqJw">Discord</a>
     </div>
-    <span>© 2026 Daniel Joseph Ball. PocketIDE™. The app’s source code is open source under the Apache License 2.0. This website, the PocketIDE name and the logo are not part of that licence.</span>
+    <span>© 2026 Daniel Joseph Ball. PocketIDE™. All rights reserved. The open-source parts PocketIDE uses are listed in the app under ☰ › App › Licenses.</span>
+    <span>Features and pricing are subject to change.</span>
     <span>PocketIDE is an independent project and is not affiliated with Google. Android, Gemini and Firebase are trademarks of Google LLC.</span>
     <span><a href="privacy.html">Privacy Policy</a> · <a href="delete-data.html">Delete your data</a></span>
   </div>
 </footer>
+<script>
+// Ads and the sponsor line (2026-12-22). Until the id below is filled in, this page loads no ad code and shows no ad place.
+//   1. AdSense gives a publisher id (ca-pub- and 16 digits): put it in "pub". Add the same id to the <head> as
+//      <meta name="google-adsense-account" content="ca-pub-…"> and to ads.txt (README.md has the line).
+//   2. In AdSense make two display ad units, "fixed" size is not needed: put their slot numbers in the two data-slot=""
+//      attributes (ad-mid, ad-end). A place with no slot number stays out of the page.
+//   3. Leave AdSense's Auto ads off: they add ads that float over the page. Only these two places are meant.
+// The sponsor line under Support is PocketIDE's own: it reads pc/sponsor.json from this site and shows a line only when
+// that file has one marked "sponsor" that has not ended.
+var POCKETIDE_ADS = { pub: "" };
+(function () {
+  var pub = POCKETIDE_ADS.pub;
+  if (/^ca-pub-\d{16}$/.test(pub)) {
+    var places = [], all = document.querySelectorAll('.adplace');
+    for (var i = 0; i < all.length; i++) {
+      var slot = all[i].getAttribute('data-slot') || '';
+      if (/^\d{6,20}$/.test(slot)) places.push([all[i], slot]);
+    }
+    if (places.length) {
+      var js = document.createElement('script');
+      js.async = true; js.crossOrigin = 'anonymous';
+      js.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + pub;
+      document.head.appendChild(js);
+      places.forEach(function (p) {
+        var ins = document.createElement('ins');
+        ins.className = 'adsbygoogle pk_ad';
+        ins.setAttribute('data-ad-client', pub); ins.setAttribute('data-ad-slot', p[1]);
+        p[0].querySelector('.wrap').appendChild(ins);
+        p[0].hidden = false;
+        // no ad came back: the whole place, label included, leaves the page
+        if (window.MutationObserver) new MutationObserver(function () {
+          if (ins.getAttribute('data-ad-status') === 'unfilled') p[0].hidden = true;
+        }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { p[0].hidden = true; }
+      });
+    }
+  }
+  // the sponsor line: one sentence and one https link, shown as text, never as HTML
+  var box = document.getElementById('sponsor'), link = document.getElementById('sponsor-link');
+  if (!box || !link || !window.fetch) return;
+  fetch('pc/sponsor.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var today = new Date().toISOString().slice(0, 10), lines = (d && d.lines) || [];
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i] || {};
+      if (l.kind !== 'sponsor' || typeof l.text !== 'string' || typeof l.link !== 'string') continue;
+      if (l.text.length > 90 || /[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(l.text)) continue;
+      if (l.until && l.until < today) continue;
+      var u; try { u = new URL(l.link); } catch (e) { continue; }
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) continue;
+      link.textContent = l.text + ' (' + u.hostname.replace(/^www\./, '') + ')';
+      link.href = u.href;
+      box.hidden = false;
+      return;
+    }
+  }).catch(function () {});
+})();
+</script>
 <script>
 // The bug form writes an email in the visitor's own mail app; this page sends nothing.
 (function () {

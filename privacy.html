@@ -45,10 +45,10 @@ footer .wrap { padding-block: 1.6rem 2.2rem }
 <header><div class="wrap"><a class="brand" href="/">PocketIDE</a><a href="/#help">Help</a></div></header>
 <main class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="meta">For the PocketIDE app on Android. Effective 30 November 2026.</p>
+  <p class="meta">For the PocketIDE app on Android, PocketIDE for PC and this website. Effective 22 December 2026.</p>
 
   <div class="box">
-    <p><strong>In short.</strong> PocketIDE has no account, shows no ads and does not sell or share your data. Your projects, chats and keys stay on your phone. What you send to an AI goes to the AI service you choose, under that service's own terms. The app sends crash reports so problems can be fixed.</p>
+    <p><strong>In short.</strong> The PocketIDE app on Android has no account, shows no ads and does not sell or share your data. Your projects, chats and keys stay on your phone. What you send to an AI goes to the AI service you choose, under that service's own terms. The app sends crash reports and performance measurements so problems can be fixed. This website has places for ads, and PocketIDE for PC may show one sponsor line; both are described below.</p>
   </div>
 
   <h2>What stays on your phone</h2>
@@ -63,19 +63,25 @@ footer .wrap { padding-block: 1.6rem 2.2rem }
   <p>PocketIDE connects to these only when you use them. Each receives what that feature needs, and each has its own privacy policy.</p>
   <ul>
     <li><strong>AI providers.</strong> When you chat with a cloud model (OpenRouter, Groq, Gemini, OpenAI, Anthropic and the others you pick), your message and the project files it needs are sent to that provider with your key, or without one for keyless providers.</li>
-    <li><strong>Hybrid AI's cloud step.</strong> When it is on, requests the phone cannot handle go to Google's Gemini through Firebase AI Logic, checked by Firebase App Check and Google Play Integrity. Each such request is recorded in Firebase (an anonymous user ID, where it ran, how long it took, the model) so the app can show your usage. This step is not yet on in the Google Play version.</li>
-    <li><strong>Coding agents.</strong> Claude Code, OpenCode, Codex CLI, Gemini CLI or your own command-line agent run on your phone and talk to their own companies' services with your own sign-in. PocketIDE does not see or store those sign-ins.</li>
+    <li><strong>Hybrid AI's cloud step.</strong> In the Google Play version this step uses your own Gemini key: requests the phone cannot handle go to Google's Gemini API with that key, under Google's terms for it. PocketIDE's own cloud step is not on in the Google Play version. In builds where it is on, those requests go to Google's Gemini through Firebase AI Logic, checked by Firebase App Check and Google Play Integrity, and each one is recorded in Firebase (an anonymous user ID, where it ran, how long it took, the model) so the app can show your usage.</li>
+    <li><strong>Coding agents.</strong> Claude Code, OpenCode, Codex CLI, Gemini CLI, Kilo CLI, Kiro CLI, GitHub Copilot CLI or your own command-line agent run on your phone and talk to their own companies' services, with your own sign-in where they need one. PocketIDE does not see or store those sign-ins.</li>
     <li><strong>GitHub.</strong> Cloning, pulling, pushing, publishing and background tasks use your GitHub token and send your project's files to GitHub.</li>
-    <li><strong>Other features you turn on:</strong> web research (search queries to DuckDuckGo, or Brave Search with your key, and the pages you allow it to read), publishing to Cloudflare, syncing chats and backups to your own Supabase project, outside tool servers (MCP) you add, servers you connect to over SSH, and the API tester.</li>
+    <li><strong>Voice.</strong> When you dictate a request or hold a spoken conversation, your phone's own speech service turns your speech into text and reads replies aloud. On many phones that service is Google's and may send the audio to Google. PocketIDE does not keep the audio. With an on-phone model that takes sound, a short recording goes to that model on the phone only.</li>
+    <li><strong>Other languages.</strong> The app's text is translated on the phone with Google's on-device translator. The language pack is downloaded from Google when you pick a language.</li>
+    <li><strong>Other features you turn on:</strong> web research (search queries to DuckDuckGo, or Brave Search with your key, and the pages you allow it to read), pictures you search for (your search words go to Openverse and Wikimedia Commons), publishing to GitHub Pages, Cloudflare, Vercel, Netlify or Firebase, syncing chats and backups to your own Supabase project, a backup to a folder you pick, outside tool servers (MCP) you add, servers you connect to over SSH, a PC or a second phone you link, a live session with people on the same Wi-Fi, and the API tester.</li>
     <li><strong>Downloads.</strong> Linux packages come from Alpine Linux's or Ubuntu's servers, models from Hugging Face or Ollama, and the Gemini Nano model from Google through Android AICore.</li>
   </ul>
 
   <h2>What the app sends by itself</h2>
   <ul>
     <li><strong>Crash reports.</strong> When the app crashes, Firebase Crashlytics (Google) receives the error, the app version, the phone model and Android version, and a random installation ID. No project files, chats or keys are included.</li>
-    <li><strong>Purchases.</strong> The coding-agents unlock is bought through Google Play. Google handles the payment; the app only asks Google Play whether this account owns the unlock.</li>
+    <li><strong>Performance measurements.</strong> Firebase Performance Monitoring (Google) receives how long the app takes to start and to draw its screens, and how long Hybrid AI requests took on the phone and in the cloud, with the app version, the phone model and Android version, the country, the kind of network and a random installation ID. No project files, chats, keys or request text are included.</li>
+    <li><strong>The app's own settings.</strong> The app asks Firebase Remote Config (Google) for PocketIDE's current tuning values for the on-phone model. The request carries a random installation ID.</li>
+    <li><strong>A public list of models.</strong> About once a day the app may read OpenRouter's public list of models and their sizes. Nothing about you is sent with it.</li>
+    <li><strong>Updates.</strong> Google Play tells the app when a newer version is ready.</li>
+    <li><strong>Purchases.</strong> PocketIDE Pro, the smaller one-time unlocks and optional donations are bought through Google Play. Google handles the payment; the app only asks Google Play which of them this account owns.</li>
   </ul>
-  <p>PocketIDE has no advertising and no analytics or tracking beyond the crash reports above.</p>
+  <p>The Android app has no advertising, and no analytics or tracking beyond what is listed above.</p>
 
   <h2>Bug reports</h2>
   <p>"Report a bug" writes an email that you read and send from your own mail app, to <span class="mail">help@pocketide.app</span>. It can include the app version, Android version, phone model, AI provider and chat mode, and never includes keys, files, chats or project names. The email is used only to answer you and fix the problem.</p>
@@ -84,8 +90,26 @@ footer .wrap { padding-block: 1.6rem 2.2rem }
   <ul>
     <li><strong>Internet</strong> and <strong>network state</strong>: for the services above.</li>
     <li><strong>Notifications</strong> and a <strong>foreground service</strong>: to keep a long assistant run or a Linux program (such as a dev server) going while you switch apps, with a notification you can see.</li>
-    <li><strong>Google Play billing</strong>: for the one-time unlock.</li>
+    <li><strong>Google Play billing</strong>: for one-time purchases.</li>
+    <li><strong>Microphone</strong>: asked for the first time you record your voice for an on-phone model, and used only while you speak.</li>
+    <li><strong>Nearby devices, Wi-Fi, Bluetooth and NFC</strong>: only for Two phones, to find and link the other phone. On Android 12 and older, Android asks for the location permission for this; PocketIDE does not read or store your location.</li>
     <li>Files you add come through Android's file picker; the app does not read your phone's storage on its own.</li>
+  </ul>
+
+  <h2>PocketIDE for PC</h2>
+  <ul>
+    <li>Settings and the keys you enter are kept in a file in your own user folder and are sent only to the service they belong to. What you send to an AI goes to the provider you chose, as on the phone.</li>
+    <li>About once a day the PC app reads two small public files: OpenRouter's list of models and their sizes, and PocketIDE's sponsor line from pocketide.app. Those requests carry nothing about you, your PC or your project.</li>
+    <li>The status bar may show one line, labelled "Sponsored" or "From PocketIDE", with the site its link opens. Settings › Sponsor line switches it off; the file is then not read.</li>
+    <li>The PC app sends no crash reports, measurements or usage data.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <ul>
+    <li>pocketide.app is hosted by GitHub Pages. Like any web host, GitHub receives your IP address and your browser's details when you load a page, under GitHub's own privacy statement. The site itself sets no cookies and has no analytics.</li>
+    <li>The bug form and the tester button write an email in your own mail app. The page sends nothing.</li>
+    <li><strong>Ads.</strong> The page has two labelled places for ads. When ads are switched on, they are served by Google AdSense: Google and its partners use cookies or similar identifiers to show and measure ads, including ads based on your earlier visits to this and other sites. In the European Economic Area, the United Kingdom and Switzerland you are asked first and can refuse. You can turn off personalised ads at <a href="https://adssettings.google.com/">adssettings.google.com</a>, and read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. While ads are off, none of this is loaded.</li>
+    <li>A sponsor's line under Support, when there is one, is plain text with a link, read from this site. It sets no cookie and tracks nothing.</li>
   </ul>
 
   <h2>Children</h2>
