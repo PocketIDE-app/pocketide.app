@@ -4,8 +4,8 @@
     {
       "id": "testers",
       "kind": "house",
-      "text": "The Android app is looking for testers before its Google Play release.",
-      "link": "https://pocketide.app/#testers",
+      "text": "The Android app is coming soon to Google Play. Closed testing is in progress.",
+      "link": "https://pocketide.app/#coming-soon",
       "until": "2027-03-31"
     }
   ]
