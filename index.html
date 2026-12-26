@@ -308,7 +308,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
     <div class="wrap">
       <p class="label">Every feature</p>
       <h2 style="margin-top:0.6rem">Everything PocketIDE does, in one place.</h2>
-      <p class="lede" style="margin-top:1rem">The full list, grouped the way the app is. Anything still being tested is marked, and so is anything that arrives with the next update.</p>
+      <p class="lede" style="margin-top:1rem">The full list, grouped the way the app is. It describes PocketIDE 1.5.643, the version in closed testing. Anything still experimental is marked, and so is anything that arrives with the next update.</p>
       <p class="note">Features and pricing are subject to change.</p>
       <div class="groups">
         <div class="group">
@@ -321,6 +321,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
             <li><strong>Format and compare:</strong> format a file (Prettier, Ruff or Black, gofmt, rustfmt and others), format on save, compare two files, or open two side by side.</li>
             <li><strong>Jupyter notebooks</strong> open as cells and run with the phone's Python. No Jupyter install is needed.</li>
             <li><strong>Documents and media:</strong> open and change Word, Excel, PowerPoint, PDF, image and other files, with or without the AI. Play a project's videos and save a part as a new file.</li>
+            <li><strong>Ebook preview:</strong> open an EPUB as a book, with its contents, pictures and style, also before you export one. <span class="tag">Next update</span></li>
           </ul>
         </div>
         <div class="group">
@@ -328,11 +329,12 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
           <ul>
             <li><strong>Run button</strong> with targets, your own commands and checks, and a Problems list that jumps to the failing line.</li>
             <li><strong>Live Preview</strong> of HTML, CSS and JavaScript, with a console and phone, tablet and desktop sizes.</li>
-            <li><strong>Terminal</strong>: Android's shell, or a full Linux, Alpine or Ubuntu, with 83 one-tap tools. Python, Node.js, Git and OpenCode install free with one tap; the rest are a one-time unlock, or free if you type the install yourself.</li>
+            <li><strong>Terminal</strong>: Android's shell, or a full Linux, Alpine or Ubuntu, with 83 one-tap tools. Any of them installs free with one tap, one at a time. Installing many in one go is a one-time unlock. The basics (Python, Node.js, Git) install together free, and typing an install in the terminal is always free.</li>
+            <li><strong>Long builds and commands</strong> go on when the phone locks or another app is in front, with a strip that shows how far they are.</li>
             <li><strong>Many languages:</strong> Python, JavaScript and TypeScript, C and C++, Go, Rust, Java, Kotlin, PHP, Ruby, Lua and Perl, and more than 25 others to install, from C# and Swift to Haskell and COBOL.</li>
             <li><strong>Tests:</strong> finds your test setup (Jest, Vitest, pytest, Gradle, go, cargo and more), runs it, lists each result, and sends the failures to the assistant to fix.</li>
             <li><strong>Debugger</strong> for Python and Node: breakpoints, stepping, the call stack and values.</li>
-            <li><strong>Android apps, built on the phone:</strong> a native app in Java or Kotlin is built here into an APK you can install, once the Android SDK tool is installed.</li>
+            <li><strong>Android apps, built on the phone:</strong> a native app in Java or Kotlin is built here into an APK you can install, once the Android SDK tool is installed. After a build, the app can go into the project's releases, and onto GitHub if you say so.</li>
             <li><strong>API tester</strong> to send requests to a server, and a <strong>database viewer</strong> for SQLite and Supabase.</li>
             <li><strong>Remote machine</strong>: run builds and commands on your own server over SSH.</li>
           </ul>
@@ -340,16 +342,28 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
         <div class="group">
           <h3>The assistant</h3>
           <ul>
-            <li><strong>Four modes:</strong> Ask (reads, never changes), Plan (you approve a step-by-step plan), Agent (edits and runs), and Suggest only (you apply each change).</li>
+            <li><strong>Three modes:</strong> Ask (reads, never changes), Plan (you approve a step-by-step plan) and Agent (edits and runs).</li>
+            <li><strong>How freely it works is your choice:</strong> Careful shows each change for you to apply, Normal makes changes with undo and asks about commands, Free waits for nothing.</li>
+            <li><strong>It asks when a request is unclear:</strong> a short question with answers to tap, or your own words.</li>
             <li><strong>Checks its own work:</strong> runs the project's tests after an edit, checks each part of a big request, and can ask a second model you pick to review.</li>
             <li><strong>Stays in your hands:</strong> stop it, steer it mid-run, queue the next request, undo a whole turn, or restore any checkpoint.</li>
+            <li><strong>Go back to an earlier message</strong> and send it again, with or without putting the files back.</li>
+            <li><strong>Answer from the notification:</strong> Allow, Deny or Reply when the assistant needs you and another app is open.</li>
+            <li><strong>Schedules:</strong> /schedule sends a request at a set time, such as "every morning at 8, run the tests", with a spending limit for each run.</li>
             <li><strong>Web research</strong>, asking before it reads each site, and files saved from the web into the project.</li>
-            <li><strong>A browser in the chat:</strong> the assistant opens a page in a real browser that you watch, searches and taps through it, and asks before anything that buys, sends or signs up. It never fills in a password; you can take over the page yourself. <span class="tag">Next update</span></li>
+            <li><strong>Research reports:</strong> /research runs several searches, reads the best pages, and writes a report with numbered sources you can open.</li>
+            <li><strong>A browser in the chat:</strong> the assistant opens a page in a real browser that you watch, searches and taps through it, and asks before anything that buys, sends or signs up. It never fills in a password; you can take over the page yourself.</li>
             <li><strong>Just chat:</strong> a chat with no project, for questions and ideas. Ask it to make something and it offers to build it as a project.</li>
             <li><strong>Slash commands</strong> such as /plan, /fix, /test, /review and /commit, plus project rules, skills and step-by-step procedures you write.</li>
             <li><strong>Chats</strong> kept per project and searchable, with exports or summaries of any chat.</li>
+            <li><strong>Memory you control:</strong> it can offer to remember how you like to work, and keeps a note only when you tap Save. It can also look things up in your earlier chats.</li>
+            <li><strong>Your own assistants and answer styles:</strong> a name, your instructions, read-only or not, and a model.</li>
+            <li><strong>Helpers:</strong> the assistant hands a part of a big job to a helper that may only read, search the web, or edit one folder.</li>
             <li><strong>Formatted replies:</strong> tables, coloured code, formulas and pictures, shown in the chat.</li>
+            <li><strong>Charts in an answer:</strong> bars, lines, pies and points, drawn on the phone.</li>
+            <li><strong>Pages that open over the chat:</strong> try the page it made, look at earlier versions, and share it as one file.</li>
             <li><strong>Pictures and videos:</strong> ask for a drawing or a short animation, or pick a free, openly licensed one from the web. It plays in the chat and is saved in the project with its credit.</li>
+            <li><strong>Pictures made for you</strong> with your own Gemini, OpenAI, OpenRouter or Kilo key. Each one costs a few cents on your account, so it asks first.</li>
             <li><strong>Voice:</strong> dictate a request, or hold the microphone for a spoken conversation that reads each reply aloud.</li>
             <li><strong>Knows the app:</strong> ask it where a setting is and it answers from the app's own menus and Help.</li>
           </ul>
@@ -359,11 +373,12 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
           <ul>
             <li><strong>Hybrid AI:</strong> Gemini Nano on the phone first, cloud Gemini when needed. In the Google Play version the cloud step uses your own free Gemini key.</li>
             <li><strong>Gemini Nano only</strong>, with nothing leaving the phone, or handing what it cannot do to a provider you pick. On phones that offer them, choose AICore's Gemma 4 preview models: Fast (E2B) or Full (E4B).</li>
-            <li><strong>More than 25 cloud providers</strong>, and local models through the built-in engine or Ollama. Gemma 4 E2B is a free download; the other ready-made on-phone models come with PocketIDE Pro.</li>
+            <li><strong>More than 25 cloud providers</strong>, and local models through the built-in engine or Ollama. Gemma 4 E2B is a free download; the other ready-made on-phone models come with PocketIDE Pro. A model server of your own, added by its address, is free.</li>
             <li><strong>Link a PC or a second phone:</strong> use the bigger models on your computer, or another phone's model, from this phone. <span class="tag">Pro</span> <span class="tag">Experimental</span></li>
             <li><strong>Fallbacks:</strong> when a provider runs out of credit, the next one with a key takes over.</li>
             <li><strong>Several models together:</strong> a cheap draft model, a strong model for checks and an advisor, and agent profiles such as reviewer or debugger.</li>
-            <li><strong>Outside tools</strong> through MCP servers.</li>
+            <li><strong>Connectors (MCP):</strong> let the assistant use your other services, such as GitHub or Linear. Each of a connector's tools can ask first, be always allowed or be off, and one that can delete always asks. Adding a connector by its address is free; the library of 69 comes with PocketIDE Pro.</li>
+            <li><strong>Models that cannot see</strong> get your page described in words: every text and button, with its place, size and colours.</li>
             <li><strong>A step picker:</strong> a tiny on-phone model chooses each step, so a small model only has to write the code and the reply. <span class="tag">Experimental</span></li>
             <li><strong>Usage and cost</strong> per reply, by day and by model, with a spending limit per request and prompt caching to cut cost.</li>
           </ul>
@@ -372,16 +387,17 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
           <h3>GitHub and publishing</h3>
           <ul>
             <li><strong>GitHub sync</strong> with no git install: clone, pull, push, diffs and reverting single files.</li>
+            <li><strong>Automatic pulls:</strong> when you open the app, every 15 minutes to 6 hours, or once a day at a time you set. Off until you turn it on.</li>
             <li><strong>A repository page</strong> with Code, Issues, Pull requests, Board, History and Releases.</li>
             <li><strong>Background work on GitHub:</strong> /cloud runs a task and returns a pull request, /nightly does it on a schedule, and /reviewbot reviews every pull request.</li>
             <li><strong>Publish</strong> a web project to GitHub Pages, Cloudflare, Vercel, Netlify or Firebase with /deploy, and see the live site's errors in the app.</li>
-            <li><strong>Export as…</strong> a single HTML file, an installable web app, a game zip for itch.io, a Chrome extension, a PDF, an ebook, an app icon set, a Google Play bundle, a GIF or video of the Preview, a one-file Python app, or an installable Android app (APK) of a web project, built on the phone. Three exports are free, then a one-time unlock. Saving the project as a zip is always free.</li>
+            <li><strong>Export as…</strong> a single HTML file, an installable web app, a game zip for itch.io, a Chrome extension, a PDF, an ebook, an app icon set, a Google Play bundle, a GIF or video of the Preview, a one-file Python app, or an installable Android app (APK) of a web project, built on the phone. The web app, the single HTML file and the game zip are free, each with a small "Built with PocketIDE" link. The project zip is always free. The other formats have three free exports together, then a one-time unlock.</li>
             <li><strong>Share</strong> a read-only snapshot of a project with /share.</li>
           </ul>
         </div>
         <div class="group">
-          <h3>Coding agents <span class="tag">One-time unlock</span></h3>
-          <p>In the Google Play version, OpenCode is free up to a daily limit. The other agents, and OpenCode with no limit, are a one-time purchase. Each agent uses its own sign-in: PocketIDE does not pay for or resell their use, and whether an agent works is up to its provider.</p>
+          <h3>Coding agents</h3>
+          <p>In the terminal every agent is free. In the chat of the Google Play version, OpenCode is free up to a daily limit; the other agents, and OpenCode with no limit, are a one-time purchase. Each agent uses its own sign-in: PocketIDE does not pay for or resell their use, and whether an agent works is up to its provider.</p>
           <ul>
             <li><strong>Claude Code, OpenCode, Codex CLI, Gemini CLI, Kilo CLI, Kiro CLI and GitHub Copilot CLI</strong> run in the app's Linux, each with its own sign-in. OpenCode and Kilo CLI have free models with no account.</li>
             <li><strong>Hands off to:</strong> one menu picks where hard work goes when the model in use cannot do it, a coding agent or another provider.</li>
@@ -411,11 +427,12 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
             <li><strong>Settings you can search</strong>, and one ☰ menu for everything else.</li>
             <li><strong>Other languages:</strong> show the app in your language, translated on the phone.</li>
             <li><strong>Screen reader support</strong>: it says what the assistant is doing while it works.</li>
-            <li><strong>Add-ons:</strong> install tools, instructions and themes from a zip or a GitHub repository, or write your own. Installed add-ons become part of Pro with the next update.</li>
+            <li><strong>Add-ons:</strong> install tools, instructions and themes from a zip or a GitHub repository, or write your own. Ten come ready to add with one tap, such as a security check and image tools. Add-ons, tools of your own and the connector library come with PocketIDE Pro.</li>
             <li><strong>A Store</strong> that lists every unlock in one place, with its price, before you buy anything.</li>
             <li><strong>Help and FAQ</strong> in the app, searchable, with free-key guides and a tour of the main controls.</li>
             <li><strong>Diagnostics</strong> that check everything, and a repair screen if the app itself goes wrong.</li>
             <li><strong>Report a bug</strong> from the menu: it writes the email for you, and never adds keys, files or chats.</li>
+            <li><strong>Report an answer:</strong> a Report button under every answer, which shows exactly what is sent.</li>
             <li><strong>No ads</strong> in the Android app.</li>
           </ul>
         </div>
@@ -432,7 +449,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
         <ol>
           <li><strong>Tap Run, then Set up Linux.</strong> Alpine is the default; to use Ubuntu, pick it under Tools &amp; Linux › Base first.</li>
           <li><strong>Choose "Install the basics"</strong> for Python, Node and Git: about 150 MB and a few minutes on Wi-Fi.</li>
-          <li><strong>Add more when you need it.</strong> Each tool is one tap under ☰ › Tools › Tools &amp; Linux, or take them all at once. Past the basics, one-tap installs are a one-time unlock; typing the install in the terminal is always free.</li>
+          <li><strong>Add more when you need it.</strong> Each tool is one tap under ☰ › Tools › Tools &amp; Linux, and free. Only installing many at once is a one-time unlock.</li>
         </ol>
       </div>
       <div>
@@ -555,10 +572,10 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
       <p class="note">The app has its own Help and FAQ under ☰ › App › Help &amp; FAQ, with a search box. You can also ask the assistant where a setting is.</p>
       <div class="faq">
         <details><summary>Do I need an account or an API key?</summary><p>No. Gemini Nano on the phone needs neither, and some cloud models are free with no key. In the Google Play version, Hybrid AI's cloud step uses a free Gemini key of your own. A key from a provider gives you stronger models; the app's Help has a step-by-step guide for each free key.</p></details>
-        <details><summary>What is free, and what is paid?</summary><p>The editor, Preview, terminal, GitHub sync, Gemini Nano, and the assistant with your own keys are free. In the Google Play version, PocketIDE Pro is a one-time purchase, not a subscription. It unlocks every coding agent, every one-tap install, every export format, more starter projects and more on-phone models, plus the experimental features: linking a PC or a second phone, and the desktop layout. Smaller one-time packs unlock only the agents, only the installs or only the exports. The Store in the app (the cart on Home) lists each unlock with its price in your currency before you buy. Features and pricing are subject to change.</p></details>
+        <details><summary>What is free, and what is paid?</summary><p>The editor, Preview, terminal, GitHub sync, Gemini Nano, Hybrid AI and the assistant with your own keys are free. So is every one-tap install, one at a time, and exporting a web app, a single HTML file, a game zip or the project's zip. In the Google Play version, PocketIDE Pro is a one-time purchase, not a subscription. It unlocks every coding agent in the chat, installing many tools in one go, every export format, the connector library, add-ons and tools of your own, eight more starter projects and every on-phone model, plus the experimental features: linking a PC, two phones, and the desktop layout. Smaller one-time packs unlock only the agents, only installing many at once, or only the exports. The Store in the app (the cart on Home) lists each unlock with its price in your currency before you buy. Features and pricing are subject to change.</p></details>
         <details><summary>Does PocketIDE show ads?</summary><p>The Android app shows no ads. This website has two labelled places for an ad, lower on the page; they stay empty when there is none.</p></details>
         <details><summary>Which phones run the AI on the phone itself?</summary><p>Gemini Nano needs Android AICore, found on recent Pixel and Galaxy S phones. Where AICore offers its Gemma 4 preview models, PocketIDE can use those too. On other phones Hybrid AI uses the cloud model (in the Google Play version, with your own free Gemini key), and the built-in engine runs open models on any phone with enough memory (8 GB or more works best), slowly.</p></details>
-        <details><summary>Is my code sent anywhere?</summary><p>Only to the AI you choose, and every reply says where it ran. With Private mode on, or with Gemini Nano only and no hand-off, nothing leaves the phone. The built-in engine and Ollama also run on the phone.</p></details>
+        <details><summary>Is my code sent anywhere?</summary><p>Only to the AI you choose and to services you connect yourself, and every reply says where it ran. With Private mode on, or with Gemini Nano only and no hand-off, nothing leaves the phone. The built-in engine and Ollama also run on the phone.</p></details>
         <details><summary>How do I run Python, Node or Git?</summary><p>Tap Run, then Set up Linux, and choose Install the basics: about 150 MB and a few minutes on Wi-Fi. More tools are one tap each under ☰ › Tools › Tools &amp; Linux.</p></details>
         <details><summary>How do I put a project on GitHub?</summary><p>Make a fine-grained GitHub token that can read and write your repository's contents, then enter the repository, branch and token under Git › Setup. The app's Help walks through each step.</p></details>
         <details><summary>The assistant stopped or the AI says "429" or "rate limit".</summary><p>That is the provider's free limit. Wait a minute, or switch provider from the model chip above the chat. The app can also move to the next provider with a key by itself, if you turn that on in Settings.</p></details>
@@ -586,7 +603,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
             <input id="bug-phone" name="phone" type="text" placeholder="Galaxy S24+, Android 16">
           </label>
           <label for="bug-version">PocketIDE version <span>(optional)</span>
-            <input id="bug-version" name="version" type="text" placeholder="1.5.491">
+            <input id="bug-version" name="version" type="text" placeholder="1.5.643">
           </label>
         </div>
         <p class="err" id="bug-err" role="alert" hidden>Say what went wrong in a sentence or two first.</p>
