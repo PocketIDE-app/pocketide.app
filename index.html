@@ -216,6 +216,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
 .sponsor[hidden] { display: none }
 .sponsor .adlabel { display: block; margin-bottom: 0.3rem }
 </style>
+<meta name="google-adsense-account" content="ca-pub-6792355595835689">
 </head>
 <body>
 
@@ -658,7 +659,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
   </div>
 </footer>
 <script>
-// Ads and the sponsor line (2026-12-22). Until the id below is filled in, this page loads no ad code and shows no ad place.
+// Ads and the sponsor line (2026-12-22). The id is in since 2026-12-31; until an ad place has a slot number (step 2), this page loads no ad code and shows no ad place.
 //   1. AdSense gives a publisher id (ca-pub- and 16 digits): put it in "pub". Add the same id to the <head> as
 //      <meta name="google-adsense-account" content="ca-pub-…"> and to ads.txt (README.md has the line).
 //   2. In AdSense make two display ad units, "fixed" size is not needed: put their slot numbers in the two data-slot=""
@@ -666,7 +667,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important }
 //   3. Leave AdSense's Auto ads off: they add ads that float over the page. Only these two places are meant.
 // The sponsor line under Support is PocketIDE's own: it reads pc/sponsor.json from this site and shows a line only when
 // that file has one marked "sponsor" that has not ended.
-var POCKETIDE_ADS = { pub: "" };
+var POCKETIDE_ADS = { pub: "ca-pub-6792355595835689" };
 (function () {
   var pub = POCKETIDE_ADS.pub;
   if (/^ca-pub-\d{16}$/.test(pub)) {
