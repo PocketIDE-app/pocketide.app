@@ -2,10 +2,10 @@
   "v": 1,
   "lines": [
     {
-      "id": "testers",
+      "id": "google-play",
       "kind": "house",
-      "text": "The Android app is coming soon to Google Play. Closed testing is in progress.",
-      "link": "https://pocketide.app/#coming-soon",
+      "text": "PocketIDE for Android is on Google Play. It is free to download.",
+      "link": "https://pocketide.app/#get",
       "until": "2027-03-31"
     }
   ]
