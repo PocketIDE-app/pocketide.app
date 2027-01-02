@@ -3,7 +3,8 @@
 The website for PocketIDE™, a coding IDE for Android with an AI assistant that works with the model you choose.
 
 - Live site: https://pocketide.app
-- The page is one file, `index.html`. `privacy.html` and `delete-data.html` are linked from its footer and from Google Play.
+- The page is one file, `index.html`. `privacy.html` and `delete-data.html` are linked from its footer and from Google Play,
+  `refund-policy.html` from its footer and its Help.
   `CNAME` sets the custom domain for GitHub Pages.
 - Contact: help@pocketide.app
 
